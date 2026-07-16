@@ -12,7 +12,7 @@ Repository đang ở Release Wave R0 — Execution Control.
 |---|---|
 | Phase 1–10 documentation baseline | Đã được phê duyệt |
 | WP-010 Execution Governance | Hoàn thành, R0-G1 đã phê duyệt |
-| WP-011 Repository Runtime Scaffold | Đang triển khai/review |
+| WP-011 Repository Runtime Scaffold | Hoàn thành; R0-G2 đã phê duyệt |
 | Docker Compose và service runtime | Chưa triển khai — thuộc WP-012 trở đi |
 | Synthetic data generator | Chưa triển khai — thuộc WP-021 trở đi |
 | CDC, lakehouse, dbt, Airflow và BI runtime | Chưa triển khai |

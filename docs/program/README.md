@@ -13,7 +13,7 @@ Thư mục này chứa bộ kiểm soát public, trung lập về công cụ đ�
 | `status/WP-010.md` | Status artifact đầu tiên áp dụng policy |
 | `status/WP-011.md` | Hồ sơ DoR và trạng thái thực thi của Repository Runtime Scaffold |
 | `gates/R0-G1.md` | Gate review của WP-010 |
-| `gates/R0-G2.md` | Gate review của WP-011; chờ Project Owner quyết định |
+| `gates/R0-G2.md` | Gate review của WP-011; Project Owner đã phê duyệt |
 
 ## Quy trình sử dụng
 
