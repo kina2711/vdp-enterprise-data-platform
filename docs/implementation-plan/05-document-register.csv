@@ -1,7 +1,7 @@
 doc_id,wp_id,target_path,purpose,required_sections,owner,acceptance,status
 DOC-001,WP-010,docs/program/execution-handbook.md,"Cách vận hành work package/gate/WIP","State; DoR; DoD; waiver; escalation; evidence",Project Owner,"Các trạng thái và quyền quyết định không mơ hồ",COMPLETED
-DOC-002,WP-011,README.md,"Entry point dự án greenfield","Positioning; architecture; quickstart; synthetic data; evidence; limitations",Project Owner,"Không migration/rebuild wording; clean path tested",REVIEW
-DOC-003,WP-011,docs/development/local-quickstart.md,"Bootstrap local","Prerequisite; install; config; tasks; troubleshoot; teardown",DataOps,"Người mới chạy được từ clean checkout",REVIEW
+DOC-002,WP-011,README.md,"Entry point dự án greenfield","Positioning; architecture; quickstart; synthetic data; evidence; limitations",Project Owner,"Không migration/rebuild wording; clean path tested",COMPLETED
+DOC-003,WP-011,docs/development/local-quickstart.md,"Bootstrap local","Prerequisite; install; config; tasks; troubleshoot; teardown",DataOps,"Người mới chạy được từ clean checkout",COMPLETED
 DOC-004,WP-012,docs/runbooks/local-platform.md,"Vận hành Compose profiles","Start/readiness/stop/reset/volume/failure/resource",DataOps,"Mỗi command có expected state và safe reset",PLANNED
 DOC-005,WP-013,docs/development/ci-quality-gates.md,"Giải thích required checks","Impact routing; pass/fail; evidence; override",DataOps,"Khớp workflow thực tế",PLANNED
 DOC-006,WP-014,docs/releases/evidence-bundle-standard.md,"Evidence manifest và claim levels","Schema; storage; sanitization; provenance; retention",Governance,"Auditor tái lập được build/test claim",PLANNED
