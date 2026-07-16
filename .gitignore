@@ -20,6 +20,7 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+*.egg-info/
 
 # IDE and operating system
 .vscode/settings.json
@@ -32,10 +33,10 @@ data/
 dataset/
 datasets/
 runtime/
+.runtime/
 volumes/
 artifacts/
 evidence/generated/
-synthetic-data/
 generated-data/
 *.log
 logs/
@@ -62,4 +63,3 @@ target/
 # Explicit project boundary: real reference data never belongs in this repo
 VDP_Base/dataset/
 **/VDP_Base/dataset/
-

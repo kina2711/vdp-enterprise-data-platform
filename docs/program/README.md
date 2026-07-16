@@ -11,7 +11,9 @@ Thư mục này chứa bộ kiểm soát public, trung lập về công cụ đ�
 | `templates/waiver-request.md` | Mẫu xin chấp nhận sai lệch có thời hạn |
 | `templates/gate-review.md` | Mẫu review và phê duyệt quality gate |
 | `status/WP-010.md` | Status artifact đầu tiên áp dụng policy |
+| `status/WP-011.md` | Hồ sơ DoR và trạng thái thực thi của Repository Runtime Scaffold |
 | `gates/R0-G1.md` | Gate review của WP-010 |
+| `gates/R0-G2.md` | Gate review của WP-011; chờ Project Owner quyết định |
 
 ## Quy trình sử dụng
 
@@ -33,4 +35,3 @@ Unit test:
 ```powershell
 python -m unittest discover -s tests/unit/governance -p "test_*.py" -v
 ```
-

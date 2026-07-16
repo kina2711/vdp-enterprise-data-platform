@@ -1,0 +1,71 @@
+version: "3"
+
+silent: false
+
+tasks:
+  default:
+    desc: Liệt kê các task public hiện có.
+    cmds:
+      - task --list
+
+  doctor:
+    desc: Kiểm tra read-only toolchain của WP-011.
+    cmds:
+      - uv run python scripts/bootstrap/doctor.py
+
+  setup:
+    desc: Cài Python 3.12 và dependency đúng lockfile; không khởi động dịch vụ.
+    cmds:
+      - uv python install 3.12
+      - uv sync --locked
+      - uv run python scripts/bootstrap/doctor.py
+
+  validate:
+    desc: Kiểm tra repository/config contract và ghi evidence đã redact.
+    cmds:
+      - uv lock --check
+      - uv run python scripts/ci/validate_repository.py --output .runtime/evidence/wp-011/test-report.json
+
+  lint:
+    desc: Chạy Ruff ở chế độ read-only.
+    cmds:
+      - uv run ruff check src scripts/bootstrap scripts/ci tests/unit/common tests/unit/scripts
+
+  typecheck:
+    desc: Chạy strict static typing cho source và script WP-011.
+    cmds:
+      - uv run mypy src scripts/bootstrap scripts/ci tests/unit/common tests/unit/scripts
+
+  test:unit:
+    desc: Chạy unit tests bằng dữ liệu tạm/synthetic-only.
+    cmds:
+      - uv run pytest tests/unit -q --junitxml=.runtime/evidence/wp-011/unit-tests.xml --cov=vdp_common --cov=scripts.bootstrap --cov=scripts.ci --cov-report=term-missing --cov-report=xml:.runtime/evidence/wp-011/coverage.xml
+
+  test:
+    desc: Quality suite đầy đủ của WP-011.
+    deps: [validate, lint, typecheck, test:unit]
+
+  up:
+    desc: Dành cho WP-012; hiện tại chủ động từ chối chạy.
+    cmds:
+      - uv run python scripts/bootstrap/deferred_task.py up WP-012
+
+  down:
+    desc: Dành cho WP-012; hiện tại chủ động từ chối chạy.
+    cmds:
+      - uv run python scripts/bootstrap/deferred_task.py down WP-012
+
+  reset:
+    desc: Dành cho WP-012; hiện tại chủ động từ chối chạy.
+    cmds:
+      - uv run python scripts/bootstrap/deferred_task.py reset WP-012
+
+  generate:
+    desc: Dành cho WP-021; hiện tại chủ động từ chối chạy.
+    cmds:
+      - uv run python scripts/bootstrap/deferred_task.py generate WP-021
+
+  replay:
+    desc: Dành cho WP-032; hiện tại chủ động từ chối chạy.
+    cmds:
+      - uv run python scripts/bootstrap/deferred_task.py replay WP-032

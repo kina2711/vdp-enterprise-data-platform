@@ -1,0 +1,9 @@
+platform:
+  environment: ci
+
+paths:
+  runtime_dir: .runtime/ci
+
+logging:
+  level: INFO
+  format: json

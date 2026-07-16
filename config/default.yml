@@ -1,0 +1,23 @@
+platform:
+  name: vdp-enterprise-data-platform
+  environment: local
+  timezone: Asia/Ho_Chi_Minh
+  synthetic_only: true
+
+paths:
+  runtime_dir: .runtime
+
+logging:
+  level: INFO
+  format: json
+  redact_keys:
+    - authorization
+    - credential
+    - password
+    - secret
+    - token
+
+secrets:
+  mysql_password: null
+  postgres_password: null
+  object_store_secret_key: null

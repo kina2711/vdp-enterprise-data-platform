@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vdp.local/schemas/platform-config.schema.json",
+  "title": "VDP Platform Configuration",
+  "description": "Typed, non-secret-first configuration contract for the VDP repository runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["platform", "paths", "logging", "secrets"],
+  "properties": {
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "environment", "timezone", "synthetic_only"],
+      "properties": {
+        "name": {
+          "const": "vdp-enterprise-data-platform"
+        },
+        "environment": {
+          "enum": ["local", "ci", "production-reference"]
+        },
+        "timezone": {
+          "const": "Asia/Ho_Chi_Minh"
+        },
+        "synthetic_only": {
+          "const": true
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime_dir"],
+      "properties": {
+        "runtime_dir": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!.*(?:VDP_Base|dataset)).+$"
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "format", "redact_keys"],
+      "properties": {
+        "level": {
+          "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+        },
+        "format": {
+          "enum": ["json", "console"]
+        },
+        "redact_keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mysql_password", "postgres_password", "object_store_secret_key"],
+      "properties": {
+        "mysql_password": {
+          "type": ["string", "null"],
+          "writeOnly": true
+        },
+        "postgres_password": {
+          "type": ["string", "null"],
+          "writeOnly": true
+        },
+        "object_store_secret_key": {
+          "type": ["string", "null"],
+          "writeOnly": true
+        }
+      }
+    }
+  }
+}

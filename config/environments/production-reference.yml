@@ -1,0 +1,9 @@
+platform:
+  environment: production-reference
+
+paths:
+  runtime_dir: /var/lib/vdp
+
+logging:
+  level: INFO
+  format: json

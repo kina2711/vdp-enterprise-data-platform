@@ -1,0 +1,6 @@
+platform:
+  environment: local
+
+logging:
+  level: DEBUG
+  format: console
