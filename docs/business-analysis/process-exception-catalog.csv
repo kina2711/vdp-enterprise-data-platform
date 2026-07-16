@@ -1,0 +1,29 @@
+exception_id,domain,process,condition,business_impact,expected_handling,owner,status
+EX-001,Identity,Định danh khách hàng,Nhiều hồ sơ dùng cùng số điện thoại,Sai CLV và hành trình,"Hàng chờ steward; không auto-merge",Data Governance,PROPOSED
+EX-002,Identity,Định danh khách hàng,Một khách có nhiều số điện thoại,Phân mảnh hồ sơ,"Identity evidence có thời hạn và provenance",Data Governance,PROPOSED
+EX-003,Booking,Tạo booking,Thiếu customer ID nhưng có lead,Hành trình đứt,"Cho phép provisional party; reconcile sau",Operations,PROPOSED
+EX-004,Booking,Xác nhận booking,Trạng thái đến sai thứ tự,KPI SLA sai,"Quarantine event; giữ raw; cảnh báo",Operations,PROPOSED
+EX-005,Booking,Đổi lịch,Nhiều lần đổi lịch,Sai wait time,"Giữ toàn bộ event; current appointment lấy event hợp lệ cuối",Operations,PROPOSED
+EX-006,Booking,Hủy booking,Hủy sau check-in,Sai cancellation/no-show,"Reason code và approval policy",Operations,BLOCKED_BY_OWNER
+EX-007,Booking,Check-in,Check-in không có booking,Thiếu liên kết,"Tạo walk-in theo policy hoặc hàng chờ",Operations,BLOCKED_BY_OWNER
+EX-008,Booking,Thực hiện dịch vụ,Thiếu start/end,Sai duration/SLA,"Không impute KPI chính; gắn cờ DQ",Operations,PROPOSED
+EX-009,Booking,Phân công,Nhiều nhân viên cùng thực hiện,Sai năng suất,"Bridge và allocation rule",Operations,BLOCKED_BY_OWNER
+EX-010,Sales,Tạo đơn,Đơn trùng do retry,Doanh thu nhân đôi,"Idempotency theo source key + version",Sales,PROPOSED
+EX-011,Sales,Điều chỉnh đơn,Đơn đổi sau thanh toán,Lệch order/payment,"Giữ version; adjustment event",Sales/Finance,BLOCKED_BY_OWNER
+EX-012,Finance,Thu tiền,Thanh toán một phần,Sai paid conversion,"Tổng payment ledger; không ép paid boolean",Finance,PROPOSED
+EX-013,Finance,Thu tiền,Thanh toán vượt giá trị đơn,Sai cash-in,"Gắn cờ và chờ đối soát",Finance,BLOCKED_BY_OWNER
+EX-014,Finance,Hoàn tiền,Refund không liên kết payment,Sai net cash,"Quarantine hoặc mapping có audit",Finance,PROPOSED
+EX-015,Finance,Đối soát,Tiền thu và doanh thu khác kỳ,Sai margin theo ngày,"Tách accounting date và cash date",Finance,PROPOSED
+EX-016,Inventory,Movement,Số lượng âm ngoài policy,Tồn kho sai,"Giữ event; gắn reason; kiểm tra policy",Inventory,BLOCKED_BY_OWNER
+EX-017,Inventory,Chuyển kho,Chỉ có một vế chuyển,Lệch tồn hai kho,"Theo dõi lifecycle và timeout alert",Inventory,PROPOSED
+EX-018,Inventory,Kiểm kê,Chênh lệch thiếu lý do,Rủi ro thất thoát,"Không approve khi thiếu reason/owner",Inventory,PROPOSED
+EX-019,Loyalty,Cộng điểm,Event trùng do retry,Số dư sai,"Idempotency theo transaction key",Loyalty,PROPOSED
+EX-020,Loyalty,Đổi điểm,Số dư thiếu hoặc điểm hết hạn,Âm điểm,"Từ chối hoặc override có phê duyệt",Loyalty,BLOCKED_BY_OWNER
+EX-021,Loyalty,Xếp hạng,Đạt/nghỉ hạng giữa kỳ,Sai benefit,"Effective dating; owner duyệt rule",Loyalty,BLOCKED_BY_OWNER
+EX-022,Marketing,Attribution,Lead có nhiều touchpoint,ROI sai,"Giữ touchpoint; model có version",Marketing,BLOCKED_BY_OWNER
+EX-023,Marketing,Đối soát ads,Campaign ID không map,Mất cost/revenue,"Unmapped bucket; không phân bổ tùy ý",Marketing,PROPOSED
+EX-024,CSKH,SLA,Ticket reopen hoặc pause,SLA sai,"Lưu state event; owner duyệt calendar",CSKH,BLOCKED_BY_OWNER
+EX-025,Platform,CDC,Event đến trễ/đảo thứ tự,Current state sai,"Source time + LSN/offset; replay idempotent",Data Engineering,PROPOSED
+EX-026,Platform,Schema evolution,Xóa trường hoặc đổi kiểu phá vỡ,Pipeline hỏng,"Chặn compatibility; quarantine",Data Engineering,PROPOSED
+EX-027,Governance,Privacy,Yêu cầu xóa gặp legal hold,Vi phạm nếu xử lý sai,"Tạm dừng; Privacy Owner quyết định",Privacy,BLOCKED_BY_OWNER
+EX-028,BI,Drill-through,Không đủ quyền row-level,Rò rỉ PII,"Từ chối; audit; chỉ aggregate",Security,PROPOSED

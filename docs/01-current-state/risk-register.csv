@@ -1,0 +1,23 @@
+﻿risk_id,nhom,rui_ro,xac_suat,tac_dong,bien_phap,owner_de_xuat,trang_thai
+R-001,Nghiêm trọng,Credential bị lộ trong source DAG/config fallback,Cao,Nghiêm trọng,Thu hồi/luân chuyển; quét secret; dùng managed secret/connection; audit access,Security/DataOps,đang_mở
+R-002,Nghiêm trọng,Dữ liệu thật customer/employee/biometric/finance thiếu classification/access/retention rõ,Cao,Nghiêm trọng,Classify CDE/PII; least privilege; masking; audit; purpose/retention policy,Governance/Security,đang_mở
+R-003,Kiến trúc,Menard monolith tạo blast radius xuyên domain,Cao,Cao,Tách theo source contract/data product; SLA/retry/backfill độc lập,Data Engineering,đang_mở
+R-004,Tính đúng,Wall-clock/CURRENT_DATE làm rerun/backfill không deterministic,Cao,Cao,Dùng Airflow data interval/as-of parameter; khóa timezone/date semantics,Data Engineering,đang_mở
+R-005,Độ tin cậy,Delete/truncate trước validated load có thể để lộ bảng rỗng/dang dở,Cao,Cao,Stage-and-swap/transaction; control total; atomic publication,Data Engineering,đang_mở
+R-006,Khả năng mở rộng,"Quét full-history, 10 năm và OFFSET lặp lại",Cao,Cao,Incremental/CDC/keyset pagination; đo volume và tác động source,Data Engineering/DBA,đang_mở
+R-007,Tính đúng,Thiếu source-view definition và key,Cao,Nghiêm trọng,Thu thập DDL/view SQL; source contract; ghi rõ mapping confidence,Data Architect/Source Owner,đang_mở
+R-008,Mô hình dữ liệu,"Staging trộn raw, standardized, history, mart và serving",Cao,Cao,"Định nghĩa layer contract, retention, replay và publication boundary",Data Architect,đang_mở
+R-009,Governance,79/83 DDL thiếu explicit constraint,Cao,Cao,Khai báo key/relationship trong contract và cưỡng chế test/constraint khi an toàn,Data Architect/DBA,đang_mở
+R-010,Analytics,"Business rule phân tán giữa DAG, Tableau và Excel",Cao,Cao,Rule catalog; owner/version; chuyển vào dbt/semantic layer; parity test,Analytics Engineering/BA,đang_mở
+R-011,Khách hàng,Identity dựa trên phone có thể false-merge/false-split,Cao,Nghiêm trọng,"Source crosswalk, survivorship, consent, collision/manual review",Customer Steward,đang_mở
+R-012,Tài chính,Refund/cash-in/cost/internal-sale semantics có thể làm sai revenue và margin,Cao,Nghiêm trọng,Signed event fact; allocation bridge; control total; finance approval,Finance Owner,đang_mở
+R-013,Vận hành,Booking query bỏ sót update/cancel cũ,Cao,Cao,Updated-at watermark hoặc CDC; state-event fact; reconciliation,Operations/DE,đang_mở
+R-014,Tích hợp,Reverse ETL thiếu idempotent contract có version,Cao,Cao,"Event/data-product contract, event ID, delivery status, replay/DLQ",Integration Owner,đang_mở
+R-015,API,Pancake chỉ lấy page đầu có thể bỏ contact âm thầm,Cao,Cao,"Cursor checkpoint, completeness metric, mock/integration test",Marketing/DE,đang_mở
+R-016,Nhân sự,Employee sync drop/recreate downstream và duplicate function che code path,Trung bình,Cao,Tách ingestion/conformance/publication; SCD; contract và cleanup code,HR/DE,đang_mở
+R-017,Tồn kho,Workaround daily/full/pivot tạo double-count và stale-position risk,Cao,Cao,Movement fact + current position + periodic snapshot có căn cứ,Inventory Owner/AE,đang_mở
+R-018,BI,Tableau published extract tạo transformation/semantic layer chưa governance,Cao,Cao,Node migration register; governed mart/metric; dual-run synthetic reconciliation,BI/AE,đang_mở
+R-019,Vận hành,"Monitoring chủ yếu là log/webhook, thiếu SLO, lineage impact và runbook",Cao,Cao,"Observability platform/pipeline/data, ownership, dedup và runbook",DataOps,đang_mở
+R-020,Khôi phục,Backup table không phải chiến lược backup/DR,Trung bình,Nghiêm trọng,"Định nghĩa backup scope, immutable copy, restore test, RPO/RTO và recovery order",DataOps,đang_mở
+R-021,Phạm vi/Chi phí,Full stack Kafka/Spark/Iceberg/Cube/OpenMetadata/GX có thể vượt năng lực vận hành solo,Cao,Cao,Phân phase capability; ADR/POC; optional profile; operational toil budget,Architect/Owner,đang_mở
+R-022,Bằng chứng,Top-100 extract/relationship overlap có thể bị nhầm là production statistic/FK,Trung bình,Cao,Gắn nhãn giả thuyết; authoritative validation an toàn privacy; không extrapolate,Data Architect,đang_mở

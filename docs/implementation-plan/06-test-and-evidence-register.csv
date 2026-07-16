@@ -1,0 +1,49 @@
+test_id,wp_id,test_layer,scenario_or_control,tool_or_harness,pass_criteria,evidence,blocking_severity,owner
+TST-001,WP-011,Static,Repository/config validation,Task/Python,"All schemas/paths/module contracts valid",test-report.json,Sev2,DataOps
+TST-002,WP-012,Integration,Core Compose readiness,Docker Compose,"All required health/readiness checks pass within budget",compose-health.json,Sev1,DataOps
+TST-003,WP-013,Security,Secret canary rejection,gitleaks/custom,"Canary rejected; clean tree passes",secret-scan.sarif,Sev1,Security
+TST-004,WP-013,Governance,Real-data boundary denial,pytest/custom,"Reference dataset path and disguised fixture rejected",provenance-test.xml,Sev1,Governance
+TST-005,WP-014,Supply chain,Manifest/SBOM integrity,JSON Schema/Syft,"Commit/image digest/contracts/tests present and verifiable",release-manifest.json,Sev2,DataOps
+TST-006,WP-021,Unit,Generator determinism,pytest,"Same seed/config produces same manifest hashes",generator-unit.xml,Sev1,Data Engineering
+TST-007,WP-021,Data,PK/FK/required invariants,pytest/SQL,"Zero invalid records in valid profile",generator-invariants.json,Sev1,Data Engineering
+TST-008,WP-022,Business,Booking state/time scenarios,pytest,"Expected transition and timestamp ordering for approved rules",scenario-results.json,Sev1,Operations
+TST-009,WP-023,Fault,Duplicate/late/out-of-order/delete/schema event generation,pytest,"Every critical fault profile generated with expected label",fault-coverage.json,Sev2,Data Engineering
+TST-010,WP-024,Performance,Scale-profile generation,Benchmark harness,"Completes inside declared local budget; manifest counts match",generator-benchmark.json,Sev3,Architecture
+TST-011,WP-030,Compatibility,Iceberg/SeaweedFS/Lakekeeper/Trino interop,POC harness,"Create append evolve snapshot time-travel query pass",poc-matrix.json,Sev1,Architecture
+TST-012,WP-031,Integration,Debezium initial snapshot + CDC,Testcontainers/Compose,"All source rows/events once logically after dedup",cdc-integration.json,Sev1,Data Engineering
+TST-013,WP-031,Recovery,Connector/Kafka restart,Fault harness,"No loss; duplicates bounded and deduplicable; offsets recover",cdc-restart.json,Sev1,DataOps
+TST-014,WP-031,Contract,Schema compatible/breaking,Registry tests,"Compatible accepted; breaking blocked/versioned",schema-compatibility.json,Sev1,Governance
+TST-015,WP-032,Data,Bronze envelope completeness,SQL/Python,"op/source/time/order/key/tombstone present",bronze-dq.json,Sev1,Data Engineering
+TST-016,WP-032,Replay,Bronze immutable/replay,Replay harness,"Same source window replays without loss and with trace",bronze-replay.json,Sev1,Data Engineering
+TST-017,WP-033,Transformation,Dedup/order/current state,dbt tests,"Canonical events unique; current matches approved ordering",dbt-silver-results.json,Sev1,Analytics Engineering
+TST-018,WP-033,Metamorphic,Replay equivalence,Custom comparison,"Canonical checksum/control totals equal",replay-equivalence.json,Sev1,Data Engineering
+TST-019,WP-034,Orchestration,Retry/backfill/data interval,Airflow test,"Rerun bounded/idempotent; no wall-clock drift",airflow-test.json,Sev1,Data Engineering
+TST-020,WP-041,Model,Fact grain/relationships/SCD/dbt,dbt test,"All critical schema/business tests pass",dbt-booking.json,Sev1,Analytics Engineering
+TST-021,WP-041,Reconciliation,Source→Bronze→Silver→Gold totals,SQL harness,"Within owner-approved tolerance with explained exclusions",booking-reconcile.json,Sev1,Operations
+TST-022,WP-042,Semantic,Metric formula/grain/filter/time,Golden query,"Semantic results equal approved expected scenarios",booking-metric.json,Sev1,Metric Owner
+TST-023,WP-043,Security,RLS/CLS/drill negative,BI automation/manual,"Unauthorized detail denied and audit emitted",booking-access.json,Sev1,Security
+TST-024,WP-043,Acceptance,What/anomaly/cause/impact/action,Playwright/manual UAT,"Persona completes decision scenario",booking-decision-uat.json,Sev2,BI Product Owner
+TST-025,WP-043,Freshness,Stale-data behavior,Fault injection,"Banner/alert/action suppression follows SLO",booking-stale.json,Sev2,Platform Owner
+TST-026,WP-044,UAT,Booking critical scenario suite,UAT harness,"100% MUST pass; 0 Sev1/2 open",booking-uat-signoff.json,Sev1,Operations
+TST-027,WP-051,Identity,Phone collision/multi-identifier/conflict,dbt/pytest,"No unsafe auto-merge; queue/audit correct",identity-conflict.json,Sev1,Data Governance
+TST-028,WP-051,Identity,Merge/unmerge reversibility,Scenario harness,"Links and facts restore with immutable audit",identity-reversal.json,Sev1,Data Governance
+TST-029,WP-051,Model,SCD no-overlap/conformance,dbt,"No invalid effective overlap; role keys valid",conformed-core.json,Sev1,Analytics Engineering
+TST-030,WP-052,Analytics,Cohort/RFM point-in-time,dbt/expected fixture,"Membership/cutoff/version results match",customer-metrics.json,Sev1,Customer Owner
+TST-031,WP-053,Loyalty,Ledger/balance/tier boundaries,dbt/pytest,"Idempotent ledger; as-of balance; no tier overlap",loyalty-uat.json,Sev1,Loyalty Owner
+TST-032,WP-061,Finance,Order/payment/refund/cost reconciliation,SQL harness,"Ledger/control totals within approved tolerance",finance-ledger.json,Sev1,Finance Owner
+TST-033,WP-062,Finance,AR as-of/aging/margin,Expected fixtures,"Boundary/restatement/component versions correct",finance-metrics.json,Sev1,Finance Owner
+TST-034,WP-063,Inventory,Movement roll-forward/transfer/checkpoint,SQL harness,"As-of balance reconciles; one-sided transfer alerts",inventory-reconcile.json,Sev1,Inventory Owner
+TST-035,WP-071,API,Retry/rate-limit/state/late window,Mock server,"No duplicate/loss; cursor/state recover",api-integration.json,Sev1,Data Engineering
+TST-036,WP-072,Marketing,Campaign mapping/unmapped completeness,dbt,"100% accounted as mapped or explicit unmapped",campaign-mapping.json,Sev1,Marketing Owner
+TST-037,WP-072,Marketing,Attribution credit/version/window,dbt/expected fixture,"Credits satisfy model constraints; versions not mixed",attribution.json,Sev1,Marketing Owner
+TST-038,WP-080,Governance,Certified product metadata completeness,Policy test,"Owner/contract/class/lineage/DQ/SLO/access/evidence present",publication-policy.json,Sev1,Data Governance
+TST-039,WP-081,DQ,Forced critical rule failure,Fault injection,"Quarantine/alert/publication block/issue lifecycle work",dq-game-day.json,Sev1,Data Governance
+TST-040,WP-082,Observability,End-to-end correlation and alert routing,Fault injection,"Trace source→dashboard and actionable nonduplicate alert",observability-drill.json,Sev2,DataOps
+TST-041,WP-083,Security,Least privilege/network/PII/access review,Security suite,"No critical finding; break-glass audited",security-report.sarif,Sev1,Security
+TST-042,WP-084,Recovery,Independent backup restore + CDC replay,DR harness,"Control totals restored within approved RPO/RTO",restore-drill.json,Sev1,Platform Owner
+TST-043,WP-085,Performance,Concurrent ingestion/model/BI workload,Load harness,"SLO met within declared resource/cost budget",capacity-report.json,Sev2,Architecture
+TST-044,WP-090,AI-ready,Point-in-time join/no future leakage,pytest/dbt,"No feature timestamp after cutoff; contract versioned",ai-ready-test.json,Sev1,AI Data Consumer
+TST-045,WP-090,BI,Semantic parity Superset/Power BI,Golden query,"Certified metrics equal within numeric tolerance",bi-parity.json,Sev1,BI Architect
+TST-046,WP-100,Release,Clean-machine full bootstrap,Release harness,"Clone→up→generate→pipeline→dashboard→verify succeeds",release-e2e.json,Sev1,Project Owner
+TST-047,WP-100,Documentation,Links/config/runtime parity,Docs validator,"No broken link/stale command/missing owner",docs-qa.json,Sev2,Documentation Owner
+TST-048,WP-100,Claim,Production/greenfield/synthetic wording,Claim validator,"No unsupported HA/scale/migration/real-data claim",claim-validation.json,Sev1,Project Owner

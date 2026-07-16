@@ -1,0 +1,43 @@
+requirement_id,type,domain,requirement,priority,owner,status,acceptance_summary,dependency
+REQ-BA-001,Business,Enterprise,"Nền tảng là hệ thống greenfield độc lập dùng synthetic data",MUST,Project Owner,CONFIRMED,"Không có real data trong build/test/demo",None
+REQ-BA-002,Business,Enterprise,"Mọi domain decision phải truy vết requirement→rule→source→model→test→KPI",MUST,BA Lead,PROPOSED,"RTM không có MUST orphan",Owner assignment
+REQ-FR-001,Functional,Booking,"Tiếp nhận create/update/delete booking qua CDC có replay",MUST,Operations,PROPOSED,"Replay cho kết quả tương đương",Source contract
+REQ-FR-002,Functional,Booking,"Lưu lịch sử trạng thái và current state tách biệt",MUST,Operations,PROPOSED,"Event history đầy đủ; snapshot nhất quán",State machine
+REQ-FR-003,Functional,Booking,"Phân biệt created appointment check-in service order payment timestamps",MUST,Operations,PROPOSED,"Không alias/coalesce semantic fields",Source mapping
+REQ-FR-004,Functional,Booking,"Hỗ trợ reschedule cancel no-show walk-in theo policy version",MUST,Operations,BLOCKED_BY_OWNER,"Boundary UAT pass",Owner rules
+REQ-FR-005,Functional,Booking,"Drill từ KPI tới booking/session/employee theo quyền",MUST,BI Product Owner,PROPOSED,"RLS và drill UAT pass",Security policy
+REQ-FR-006,Functional,Booking,"Cảnh báo SLA/bottleneck có owner và action",SHOULD,Operations,PROPOSED,"Alert tạo action record",SLA policy
+REQ-FR-007,Functional,Identity,"Identity resolution dùng nhiều evidence và steward queue",MUST,Data Governance,PROPOSED,"Không auto-merge phone conflict",Merge policy
+REQ-FR-008,Functional,Sales,"Tách order order-line payment refund",MUST,Sales/Finance,PROPOSED,"Partial/overpay/refund scenarios đúng",Source authority
+REQ-FR-009,Functional,Finance,"AR mart hỗ trợ as-of và aging được version hóa",SHOULD,Finance,BLOCKED_BY_OWNER,"Reconcile subledger và bucket boundaries",Accounting policy
+REQ-FR-010,Functional,Inventory,"Tồn kho dựa movement ledger + checkpoint thay daily legacy",MUST,Inventory,PROPOSED,"Roll-forward reconcile",Opening balance
+REQ-FR-011,Functional,Loyalty,"Loyalty dùng ledger earn/burn/expire/adjust và tier effective dating",SHOULD,Loyalty,BLOCKED_BY_OWNER,"Balance/tier UAT pass",Loyalty policy
+REQ-FR-012,Functional,Marketing,"Tích hợp Ads Pancake ERP để đo funnel đến net margin",SHOULD,Marketing/Finance,BLOCKED_BY_OWNER,"Cross-source reconciliation",APIs + attribution/cost rules
+REQ-FR-013,Functional,Customer,"Hỗ trợ cohort RFM retention churn CLV có version",SHOULD,Customer,BLOCKED_BY_OWNER,"Metric contracts approved",Customer policies
+REQ-FR-014,Functional,CSKH,"Mô hình ticket lifecycle và SLA response/resolution",SHOULD,CSKH,BLOCKED_BY_OWNER,"Reopen/pause/calendar UAT",Source + SLA contract
+REQ-AN-001,Analytics,BI,"Dashboard trả lời what/anomaly/cause/impact/action",MUST,BI Product Owner,PROPOSED,"Decision scenario UAT",Semantic metrics
+REQ-AN-002,Analytics,BI,"Áp dụng MECE driver tree funnel cohort Pareto/dimensional khi phù hợp",MUST,Analytics Lead,PROPOSED,"Analytical design review",Business objective
+REQ-AN-003,Analytics,BI,"Superset là BI mở; Power BI là lựa chọn enterprise được đánh giá theo use case",SHOULD,BI Architect,CONFIRMED,"Cùng certified semantic definitions",Connectivity/licensing
+REQ-AN-004,Analytics,Semantic,"Metric có owner formula grain filter target cadence action version",MUST,Metric Owner,PROPOSED,"Metric contract completeness",Owner approval
+REQ-AN-005,Analytics,AI-ready,"Xuất curated/feature-ready dataset có point-in-time correctness",COULD,AI Data Consumer,PROPOSED,"No leakage test",Gold models
+REQ-DQ-001,Governance,Data Quality,"CDE có completeness uniqueness validity referential/timeliness tests",MUST,Data Steward,PROPOSED,"Critical tests pass SLO",CDE registry
+REQ-DQ-002,Governance,Data Quality,"DQ failure có severity owner SLA quarantine và disposition",MUST,Data Governance,PROPOSED,"Issue lifecycle audit",Operating model
+REQ-GOV-001,Governance,Metadata,"Dataset certified có owner glossary lineage contract classification",MUST,Data Governance,PROPOSED,"Catalog completeness",OpenMetadata integration
+REQ-GOV-002,Governance,Privacy,"PII được phân loại mask/tokenize và kiểm soát row/column",MUST,Privacy/Security,PROPOSED,"Policy tests pass",Access matrix
+REQ-GOV-003,Governance,Contract,"Schema breaking change bị chặn hoặc có version/migration window",MUST,Data Engineering,PROPOSED,"Compatibility CI pass",Registry policy
+REQ-GOV-004,Governance,Audit,"Merge override refund access và policy decision có audit",MUST,Governance/Security,PROPOSED,"Audit events queryable",Retention policy
+REQ-NFR-001,NFR,Reliability,"Pipeline idempotent và replayable từ raw immutable",MUST,Data Engineering,PROPOSED,"Replay test pass",CDC metadata
+REQ-NFR-002,NFR,Freshness,"Freshness SLO định nghĩa theo tier và hiển thị ở BI",MUST,Platform Owner,PROPOSED,"SLO monitor/BI stale banner",Tier policy
+REQ-NFR-003,NFR,Observability,"Metrics logs traces lineage và correlation ID xuyên luồng",MUST,DataOps,PROPOSED,"Incident drill có trace",Instrumentation
+REQ-NFR-004,NFR,Security,"Least privilege secrets externalized encryption in transit/at rest",MUST,Security,PROPOSED,"Security checklist pass",Identity/secrets platform
+REQ-NFR-005,NFR,Performance,"Workload BI không làm nghẽn ingestion/maintenance",MUST,Platform Owner,PROPOSED,"Concurrency benchmark đạt SLO",Capacity plan
+REQ-NFR-006,NFR,Maintainability,"Module/domain có contract test owner runbook và version",MUST,Architecture,PROPOSED,"Readiness checklist pass",Project structure
+REQ-NFR-007,NFR,Cost,"Theo dõi storage compute query và retention theo workload",SHOULD,Platform FinOps,PROPOSED,"Cost dashboard/budget alert",Usage telemetry
+REQ-NFR-008,NFR,Recovery,"Backup/restore và disaster recovery được drill theo RPO/RTO",MUST,DataOps,PROPOSED,"Restore drill pass",Approved RPO/RTO
+REQ-NFR-009,NFR,Portability,"Local stack chạy Docker Compose với cấu hình tái lập",MUST,DataOps,PROPOSED,"Clean-machine bootstrap pass",Images/config
+REQ-NFR-010,NFR,Scalability,"Thiết kế chịu được tăng volume qua partition compaction workload isolation",SHOULD,Architecture,PROPOSED,"Scale test profile pass",Synthetic load generator
+REQ-OPS-001,DataOps,CI/CD,"PR chạy lint unit contract dbt/DQ/security checks",MUST,DataOps,PROPOSED,"Required checks enforced",Repository settings
+REQ-OPS-002,DataOps,Incident,"Alert có severity routing dedup runbook escalation và closure",MUST,DataOps,PROPOSED,"Game-day UAT pass",Contact routes
+REQ-OPS-003,DataOps,Deployment,"Promotion dev→test→prod-like có artifact bất biến và rollback",MUST,DataOps,PROPOSED,"Promotion/rollback test",Registry
+REQ-BA-003,Business Analysis,Acceptance,"Owner phê duyệt semantics trước code/publish KPI",MUST,BA Lead,PROPOSED,"Không còn owner-blocked trong slice implementation",Workshop/signoff
+REQ-BA-004,Business Analysis,Change,"Thay đổi requirement/rule/metric cập nhật version decision log và RTM",MUST,BA Lead,PROPOSED,"Change sample trace complete",Governance workflow

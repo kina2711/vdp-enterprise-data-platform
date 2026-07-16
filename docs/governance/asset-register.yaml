@@ -1,0 +1,160 @@
+registry_version: "1.0.0"
+project: "vdp-enterprise-data-platform"
+scope: "greenfield-synthetic-only"
+status: "proposed_at_g6"
+defaults:
+  data_origin: "independently_generated_synthetic_data"
+  real_data_allowed: false
+  publication_requires_g6_controls: true
+assets:
+  - asset_id: "dp.booking_operations"
+    asset_type: "data_product"
+    domain: "operations"
+    lifecycle_state: "proposed"
+    business_owner_role: "operations_owner"
+    steward_role: "operations_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_booking_event", "fct_booking_accumulating", "fct_check_in_event", "fct_service_execution"]
+    classification: "confidential"
+    criticality: "tier_3"
+    primary_consumers: ["operations_dashboard", "customer_loyalty"]
+    quality_profile: "dq.booking_operations"
+    contract_id: "contract.booking_operations"
+    retention_class: "RET-OPS-OWNER-APPROVAL"
+    open_blockers: ["MAP-003", "MAP-008", "timezone_cutoff_authority"]
+  - asset_id: "dp.customer_identity"
+    asset_type: "data_product"
+    domain: "customer_identity"
+    lifecycle_state: "proposed"
+    business_owner_role: "customer_owner"
+    steward_role: "customer_identity_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["bridge_customer_identity", "dim_customer", "dim_customer_history"]
+    classification: "restricted"
+    criticality: "tier_3"
+    primary_consumers: ["customer_loyalty", "marketing_funnel", "booking_operations"]
+    quality_profile: "dq.customer_identity"
+    contract_id: "contract.customer_identity"
+    retention_class: "RET-PII-OWNER-APPROVAL"
+    open_blockers: ["MAP-004", "survivorship_consent_approval"]
+  - asset_id: "dp.customer_loyalty"
+    asset_type: "data_product"
+    domain: "customer_loyalty"
+    lifecycle_state: "proposed"
+    business_owner_role: "loyalty_owner"
+    steward_role: "loyalty_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_service_card_entitlement", "fct_service_card_consumption", "fct_loyalty_point_transaction", "fct_customer_tier_event"]
+    classification: "confidential"
+    criticality: "tier_3"
+    primary_consumers: ["customer_360", "loyalty_dashboard"]
+    quality_profile: "dq.customer_loyalty"
+    contract_id: "contract.customer_loyalty"
+    retention_class: "RET-LOYALTY-OWNER-APPROVAL"
+    open_blockers: ["MAP-009", "tier_churn_6c_rules"]
+  - asset_id: "dp.sales_economic_lines"
+    asset_type: "data_product"
+    domain: "sales_finance"
+    lifecycle_state: "proposed"
+    business_owner_role: "sales_owner"
+    steward_role: "finance_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_sale_line", "fct_return_line"]
+    classification: "confidential"
+    criticality: "tier_3"
+    primary_consumers: ["finance", "customer_loyalty", "inventory", "marketing_funnel"]
+    quality_profile: "dq.sales_returns"
+    contract_id: "contract.sales_economic_lines"
+    retention_class: "RET-FIN-OWNER-APPROVAL"
+    open_blockers: ["MAP-001", "MAP-007", "MAP-011"]
+  - asset_id: "dp.payment_cash_in"
+    asset_type: "data_product"
+    domain: "finance"
+    lifecycle_state: "proposed"
+    business_owner_role: "finance_owner"
+    steward_role: "finance_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_payment_transaction", "fct_cash_in_allocation", "fct_receivable_transaction", "fct_receivable_snapshot_daily"]
+    classification: "restricted"
+    criticality: "tier_3"
+    primary_consumers: ["finance_dashboard", "profitability", "executive"]
+    quality_profile: "dq.payment_cash_in"
+    contract_id: "contract.payment_cash_in"
+    retention_class: "RET-FIN-OWNER-APPROVAL"
+    open_blockers: ["MAP-006", "currency_posting_close_policy"]
+  - asset_id: "dp.inventory_position"
+    asset_type: "data_product"
+    domain: "inventory"
+    lifecycle_state: "proposed"
+    business_owner_role: "supply_chain_owner"
+    steward_role: "inventory_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_inventory_movement", "fct_inventory_position_snapshot", "fct_inventory_count_reconciliation"]
+    classification: "confidential"
+    criticality: "tier_3"
+    primary_consumers: ["inventory_dashboard", "finance"]
+    quality_profile: "dq.inventory_position"
+    contract_id: "contract.inventory_position"
+    retention_class: "RET-INV-OWNER-APPROVAL"
+    open_blockers: ["MAP-012", "consignment_fifo_opening_policy"]
+  - asset_id: "dp.marketing_funnel"
+    asset_type: "data_product"
+    domain: "marketing"
+    lifecycle_state: "proposed"
+    business_owner_role: "marketing_owner"
+    steward_role: "commercial_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_marketing_touchpoint", "fct_ad_spend_daily", "fct_lead_event"]
+    classification: "confidential"
+    criticality: "tier_2"
+    primary_consumers: ["marketing_dashboard", "budget_decision_support"]
+    quality_profile: "dq.marketing_funnel"
+    contract_id: "contract.marketing_funnel"
+    retention_class: "RET-MKT-OWNER-APPROVAL"
+    open_blockers: ["MAP-005", "MAP-008", "MAP-022"]
+  - asset_id: "dp.customer_support"
+    asset_type: "data_product"
+    domain: "customer_support"
+    lifecycle_state: "proposed"
+    business_owner_role: "customer_support_owner"
+    steward_role: "customer_support_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["fct_support_ticket_event"]
+    classification: "confidential"
+    criticality: "tier_2"
+    primary_consumers: ["customer_support_dashboard", "customer_360"]
+    quality_profile: "dq.customer_support"
+    contract_id: "contract.customer_support"
+    retention_class: "RET-CS-OWNER-APPROVAL"
+    open_blockers: ["MAP-005", "support_reason_taxonomy"]
+  - asset_id: "dp.workforce"
+    asset_type: "data_product"
+    domain: "workforce"
+    lifecycle_state: "proposed"
+    business_owner_role: "hr_owner"
+    steward_role: "hr_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["dim_employee_history", "bridge_employee_organization", "fct_employee_attendance_event"]
+    classification: "restricted"
+    criticality: "tier_3"
+    primary_consumers: ["authorized_workforce_analytics", "operations_capacity"]
+    quality_profile: "dq.workforce"
+    contract_id: "contract.workforce"
+    retention_class: "RET-HR-OWNER-APPROVAL"
+    open_blockers: ["MAP-013", "hr_access_retention_authority"]
+  - asset_id: "dp.semantic_metrics"
+    asset_type: "semantic_product"
+    domain: "cross_domain"
+    lifecycle_state: "proposed"
+    business_owner_role: "metric_owner_by_domain"
+    steward_role: "analytics_steward"
+    technical_owner_role: "analytics_engineering"
+    source_models: ["published_domain_marts"]
+    classification: "inherits_maximum_upstream"
+    criticality: "tier_3"
+    primary_consumers: ["superset", "power_bi_optional", "executive"]
+    quality_profile: "dq.semantic_parity"
+    contract_id: "contract.semantic_metrics"
+    retention_class: "RET-SERVING-DERIVED"
+    open_blockers: ["metric_owner_approvals", "dual_bi_parity"]
+

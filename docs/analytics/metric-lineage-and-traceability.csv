@@ -1,0 +1,79 @@
+metric_id,business_rule,source_authority,mart_id,semantic_asset,dashboard_id,validation,owner,status
+MET-BOOK-001,BR-BOOK-001,SA-005,MART-001,sem_booking_operations,DASH-BOOK-01,"Booking uniqueness/source count",Operations,DESIGNED
+MET-BOOK-002,BR-BOOK-004,SA-006,MART-002,sem_booking_funnel,DASH-BOOK-01,"State cohort denominator",Operations,BLOCKED_BY_OWNER
+MET-BOOK-003,BR-BOOK-004;BR-BOOK-005,SA-006;SA-007,MART-002,sem_booking_funnel,DASH-BOOK-01,"Show-up boundary/cohort",Operations,BLOCKED_BY_OWNER
+MET-BOOK-004,BR-BOOK-005,SA-006;SA-007,MART-002,sem_booking_funnel,DASH-BOOK-01,"No-show threshold boundary",Operations,BLOCKED_BY_OWNER
+MET-BOOK-005,BR-BOOK-006,SA-006,MART-002,sem_booking_funnel,DASH-BOOK-01,"Cancel threshold boundary",Operations,BLOCKED_BY_OWNER
+MET-BOOK-006,BR-BOOK-003;BR-SVC-002,SA-007;SA-008,MART-003,sem_booking_operations,DASH-BOOK-01,"Timestamp/duration percentile",Operations,DESIGNED
+MET-BOOK-007,BR-SVC-002,SA-008,MART-003,sem_booking_operations,DASH-BOOK-01,"Nonnegative duration/outlier",Operations,DESIGNED
+MET-BOOK-008,BR-BOOK-004,SA-006,MART-001,sem_booking_operations,DASH-BOOK-01,"As-of current-state reconcile",Operations,BLOCKED_BY_OWNER
+MET-BOOK-009,BR-BOOK-004;BR-SVC-001,SA-006;SA-008,MART-002,sem_booking_funnel,DASH-BOOK-01,"Journey linkage/cohort",Operations,BLOCKED_BY_OWNER
+MET-BOOK-010,BR-SVC-001;BR-SALE-001,SA-008;SA-011,MART-002,sem_booking_funnel,DASH-BOOK-01,"Session-order linkage",Sales/Operations,BLOCKED_BY_OWNER
+MET-BOOK-011,BR-SALE-001;BR-FIN-001,SA-011;SA-013,MART-004,sem_booking_funnel,DASH-BOOK-01,"Order/payment reconcile",Finance,BLOCKED_BY_OWNER
+MET-BOOK-012,Capacity policy,SA-008;SA-010,MART-003,sem_booking_operations,DASH-BOOK-01,"Capacity denominator/version",Operations,BLOCKED_BY_OWNER
+MET-FIN-001,BR-SALE-002;BR-SALE-003,SA-011;SA-012,MART-004,sem_finance,DASH-FIN-01,"Header-line/void reconcile",Sales,BLOCKED_BY_OWNER
+MET-FIN-002,BR-FIN-001,SA-013,MART-004,sem_finance,DASH-FIN-01,"Payment ledger/control total",Finance,BLOCKED_BY_OWNER
+MET-FIN-003,BR-FIN-002,SA-014,MART-004,sem_finance,DASH-FIN-01,"Linked refund/control total",Finance,BLOCKED_BY_OWNER
+MET-FIN-004,BR-FIN-003,SA-011;SA-015,MART-006,sem_finance,DASH-FIN-01,"Accounting ledger/period",Finance,BLOCKED_BY_OWNER
+MET-FIN-005,BR-FIN-006,SA-016,MART-006,sem_finance,DASH-FIN-01,"Cost ledger/unallocated",Finance,BLOCKED_BY_OWNER
+MET-FIN-006,BR-FIN-003;BR-FIN-006,SA-015;SA-016,MART-006,sem_finance,DASH-FIN-01,"Revenue-cost same scope",Finance,BLOCKED_BY_OWNER
+MET-FIN-007,BR-FIN-003;BR-FIN-006,SA-015;SA-016,MART-006,sem_finance,DASH-FIN-01,"Component parity/zero revenue",Finance,BLOCKED_BY_OWNER
+MET-FIN-008,BR-FIN-007,SA-015;SA-016;SA-017,MART-006,sem_finance,DASH-FIN-01,"Allocation/version completeness",Finance,BLOCKED_BY_OWNER
+MET-FIN-009,BR-FIN-007,SA-015;SA-016;SA-017,MART-006,sem_finance,DASH-FIN-01,"Net profit/revenue parity",Finance,BLOCKED_BY_OWNER
+MET-FIN-010,BR-FIN-004,SA-015,MART-005,sem_finance,DASH-FIN-01,"Open-item as-of reconcile",Finance,BLOCKED_BY_OWNER
+MET-FIN-011,BR-FIN-004;BR-FIN-005,SA-015,MART-005,sem_finance,DASH-FIN-01,"Overdue bucket/control total",Finance,BLOCKED_BY_OWNER
+MET-FIN-012,BR-FIN-004;BR-FIN-005,SA-015,MART-005,sem_finance,DASH-FIN-01,"Numerator/denominator parity",Finance,BLOCKED_BY_OWNER
+MET-FIN-013,BR-FIN-005,SA-015,MART-005,sem_finance,DASH-FIN-01,"Weighted aging boundary",Finance,BLOCKED_BY_OWNER
+MET-FIN-014,BR-FIN-001;BR-FIN-004,SA-013;SA-015,MART-005,sem_finance,DASH-FIN-01,"Opening/due/collection bridge",Finance,BLOCKED_BY_OWNER
+MET-INV-001,BR-INV-001;BR-INV-002,SA-018;SA-019,MART-007,sem_inventory,DASH-INV-01,"Movement roll-forward/checkpoint",Inventory,DESIGNED
+MET-INV-002,Available stock policy,SA-019,MART-007,sem_inventory,DASH-INV-01,"Reservation/hold completeness",Inventory,BLOCKED_BY_OWNER
+MET-INV-003,Valuation policy,SA-016;SA-019,MART-007,sem_inventory,DASH-INV-01,"Quantity×cost/reconcile",Inventory,BLOCKED_BY_OWNER
+MET-INV-004,BR-INV-004,SA-019;SA-020,MART-009,sem_inventory,DASH-INV-01,"Eligibility/threshold boundary",Inventory,BLOCKED_BY_OWNER
+MET-INV-005,BR-INV-004,SA-019;SA-020,MART-009,sem_inventory,DASH-INV-01,"OOS numerator/denominator",Inventory,BLOCKED_BY_OWNER
+MET-INV-006,BR-INV-005,SA-019;SA-020,MART-009,sem_inventory,DASH-INV-01,"Max/coverage policy version",Inventory,BLOCKED_BY_OWNER
+MET-INV-007,Slow-moving policy,SA-018;SA-019,MART-009,sem_inventory,DASH-INV-01,"Movement-window/value",Inventory,BLOCKED_BY_OWNER
+MET-INV-008,BR-FIN-006;BR-INV-002,SA-016;SA-019,MART-009,sem_inventory,DASH-INV-01,"COGS/average inventory",Inventory,BLOCKED_BY_OWNER
+MET-INV-009,BR-INV-005,SA-019,MART-009,sem_inventory,DASH-INV-01,"Demand/cost basis version",Inventory,BLOCKED_BY_OWNER
+MET-INV-010,BR-INV-003,SA-018,MART-008,sem_inventory,DASH-INV-01,"Transfer pair/timeout",Inventory,DESIGNED
+MET-INV-011,BR-INV-005,SA-019;SA-020,MART-009,sem_inventory,DASH-INV-01,"ROP inputs/null boundary",Inventory,BLOCKED_BY_OWNER
+MET-MKT-001,Ads source contract,SA-003,MART-010,sem_marketing,DASH-MKT-01,"Platform total/grain",Marketing,DESIGNED
+MET-MKT-002,Ads source contract,SA-003,MART-010,sem_marketing,DASH-MKT-01,"Platform total/grain",Marketing,DESIGNED
+MET-MKT-003,Ads source contract,SA-003,MART-010,sem_marketing,DASH-MKT-01,"Clicks/impressions parity",Marketing,DESIGNED
+MET-MKT-004,BR-MKT-001,SA-003,MART-010,sem_marketing,DASH-MKT-01,"Spend/currency/FX reconcile",Marketing/Finance,BLOCKED_BY_OWNER
+MET-MKT-005,BR-MKT-001,SA-003,MART-010,sem_marketing,DASH-MKT-01,"Spend/clicks parity",Marketing,BLOCKED_BY_OWNER
+MET-MKT-006,Pancake source contract,SA-002,MART-011,sem_marketing,DASH-MKT-01,"Lead dedup/source total",Marketing,BLOCKED_BY_OWNER
+MET-MKT-007,BR-MKT-001;BR-MKT-003,SA-002;SA-003,MART-012,sem_marketing,DASH-MKT-01,"Cost allocation/lead cohort",Marketing,BLOCKED_BY_OWNER
+MET-MKT-008,Identity/linkage policy,SA-002;SA-005,MART-011,sem_marketing,DASH-MKT-01,"Lead-booking linked/unmatched",Marketing,BLOCKED_BY_OWNER
+MET-MKT-009,BR-FIN-001;BR-MKT-003,SA-005;SA-013,MART-011,sem_marketing,DASH-MKT-01,"Booking-paid attribution/version",Marketing/Finance,BLOCKED_BY_OWNER
+MET-MKT-010,BR-MKT-003;BR-ID-001,SA-001;SA-003,MART-012,sem_marketing,DASH-MKT-01,"New customer/attributed cost",Marketing/Finance,BLOCKED_BY_OWNER
+MET-MKT-011,BR-MKT-003;BR-MKT-004,SA-003;SA-015,MART-012,sem_marketing,DASH-MKT-01,"Attributed revenue/spend",Marketing/Finance,BLOCKED_BY_OWNER
+MET-MKT-012,BR-MKT-004;BR-FIN-007,SA-003;SA-015;SA-017,MART-012,sem_marketing,DASH-MKT-01,"Profit/cost/model version",Marketing/Finance,BLOCKED_BY_OWNER
+MET-MKT-013,BR-FIN-007;BR-MKT-003,SA-003;SA-016;SA-017,MART-012,sem_marketing,DASH-MKT-01,"Campaign margin components",Finance,BLOCKED_BY_OWNER
+MET-MKT-014,BR-MKT-002,SA-004,MART-012,sem_marketing,DASH-MKT-01,"Mapped+unmapped=total",Marketing,DESIGNED
+MET-CUS-001,Acquisition rule,SA-001;SA-011,MART-013,sem_customer,DASH-CUS-01,"First qualifying event/identity",Customer,BLOCKED_BY_OWNER
+MET-CUS-002,Activity window policy,SA-001;SA-011,MART-013,sem_customer,DASH-CUS-01,"Window/identity/as-of",Customer,BLOCKED_BY_OWNER
+MET-CUS-003,Returning window rule,SA-001;SA-011,MART-014,sem_customer,DASH-CUS-01,"Return cohort/eligibility",Customer,BLOCKED_BY_OWNER
+MET-CUS-004,BR-CUS-001,SA-001;SA-011,MART-014,sem_customer,DASH-CUS-01,"Cohort membership/period",Customer,BLOCKED_BY_OWNER
+MET-CUS-005,BR-CUS-002,SA-001;SA-011,MART-013,sem_customer,DASH-CUS-01,"Churn threshold/as-of",Customer,BLOCKED_BY_OWNER
+MET-CUS-006,BR-CUS-002,SA-001;SA-011,MART-014,sem_customer,DASH-CUS-01,"Target/return event",Customer,BLOCKED_BY_OWNER
+MET-CUS-007,Revenue/order validity,SA-011;SA-015,MART-013,sem_customer,DASH-CUS-01,"Revenue/order count parity",Customer/Finance,BLOCKED_BY_OWNER
+MET-CUS-008,Activity/order rule,SA-001;SA-011,MART-013,sem_customer,DASH-CUS-01,"Order/customer/window",Customer,BLOCKED_BY_OWNER
+MET-CUS-009,BR-CUS-003;BR-FIN-007,SA-001;SA-015;SA-016,MART-013,sem_customer,DASH-CUS-01,"Horizon/margin/identity version",Customer/Finance,BLOCKED_BY_OWNER
+MET-CUS-010,RFM cutoff policy,SA-001;SA-011,MART-013,sem_customer,DASH-CUS-01,"Cutoff/scoring/version",Customer,BLOCKED_BY_OWNER
+MET-LOY-001,BR-LOY-001;BR-LOY-002,SA-021,MART-015,sem_loyalty,DASH-CUS-01,"Earn transaction/ledger",Loyalty,BLOCKED_BY_OWNER
+MET-LOY-002,BR-LOY-001;BR-LOY-002,SA-021,MART-015,sem_loyalty,DASH-CUS-01,"Burn transaction/ledger",Loyalty,BLOCKED_BY_OWNER
+MET-LOY-003,BR-LOY-002,SA-021,MART-016,sem_loyalty,DASH-CUS-01,"Redemption basis/version",Loyalty,BLOCKED_BY_OWNER
+MET-LOY-004,BR-LOY-002,SA-021,MART-015,sem_loyalty,DASH-CUS-01,"Expiry effective/as-of",Loyalty,BLOCKED_BY_OWNER
+MET-LOY-005,BR-LOY-003,SA-021,MART-016,sem_loyalty,DASH-CUS-01,"Tier effective no-overlap",Loyalty,BLOCKED_BY_OWNER
+MET-LOY-006,BR-LOY-004,SA-021;SA-016;SA-017,MART-016,sem_loyalty,DASH-CUS-01,"Cohort benefit/program cost",Loyalty/Finance,BLOCKED_BY_OWNER
+MET-CS-001,Ticket source contract,SA-022,MART-017,sem_support,DASH-CS-01,"Ticket uniqueness/source total",CSKH,DESIGNED
+MET-CS-002,Ticket state rule,SA-022,MART-017,sem_support,DASH-CS-01,"Current-state as-of",CSKH,BLOCKED_BY_OWNER
+MET-CS-003,BR-CS-001,SA-022,MART-017,sem_support,DASH-CS-01,"SLA clock/response boundary",CSKH,BLOCKED_BY_OWNER
+MET-CS-004,BR-CS-001,SA-022,MART-017,sem_support,DASH-CS-01,"Pause/reopen/calendar",CSKH,BLOCKED_BY_OWNER
+MET-CS-005,BR-CS-001,SA-022,MART-017,sem_support,DASH-CS-01,"Breach eligibility/threshold",CSKH,BLOCKED_BY_OWNER
+MET-CS-006,BR-CS-001,SA-022,MART-017,sem_support,DASH-CS-01,"Resolved/reopen linkage",CSKH,BLOCKED_BY_OWNER
+MET-EXE-001,BR-BOOK-004;BR-FIN-001,Certified domain sources,MART-019,sem_executive,DASH-EXE-01,"Reference certified Booking metric",Executive,BLOCKED_BY_OWNER
+MET-EXE-002,BR-FIN-007,Certified Finance sources,MART-019,sem_executive,DASH-EXE-01,"Reference certified net margin",Finance,BLOCKED_BY_OWNER
+MET-EXE-003,BR-CUS-001,Certified Customer sources,MART-019,sem_executive,DASH-EXE-01,"Reference certified retention",Customer,BLOCKED_BY_OWNER
+MET-EXE-004,BR-FIN-004;BR-INV-002,Certified Finance/Inventory sources,MART-019,sem_executive,DASH-EXE-01,"Reference certified exposure metrics",Finance/Inventory,BLOCKED_BY_OWNER
+MET-EXE-005,BR-BI-001,MART-018,MART-018,sem_action,DASH-EXE-01,"Action state/SLA",Analytics Product Owner,DESIGNED

@@ -1,0 +1,30 @@
+trace_id,requirement_or_nfr,technology_decision,evidence_or_poc,owner,status
+TR-001,NFR-SCP-001,"Greenfield claim boundary trong mọi ADR","G3 document review",Architect,confirmed
+TR-002,NFR-DAT-001,"Synthetic-only path guard và clean bootstrap","POC-01 provenance scan",Governance/DataOps,confirmed
+TR-003,NFR-CAP-001,"Compose profiles; optional services deferred","Toil log và profile resource report",Project Owner,proposed
+TR-004,NFR-FRE-001,"Selective Debezium/Kafka/Iceberg sink","POC-02 P95 source-to-mart",DE,proposed
+TR-005,NFR-FRE-002,"Airflow bounded incremental/dbt publication","POC-06 freshness SLI",DE/AE,proposed
+TR-006,NFR-FRE-003,"Airflow daily AN-1 schedule","Daily-close simulation",AE,proposed
+TR-007,NFR-RCV-001,"Kafka replay + L0 archive + restore order","POC-02/04/09",DataOps,proposed
+TR-008,NFR-COR-001,"Event ID/source position/idempotent models","POC-02 snapshot/I/U/D/restart/replay",DE,confirmed_design
+TR-009,NFR-COR-002,"dbt/Python reconciliation gate","POC-02/06 control totals",AE/Business Owner,confirmed_design
+TR-010,NFR-TIM-001,"Four timestamps và Asia/Ho_Chi_Minh business time","Temporal scenario tests",Data Architect,proposed
+TR-011,NFR-SCL-001,"Iceberg/Trino scale-out contract","POC-05 + 1B design review",Architect,proposed
+TR-012,NFR-SCL-002,"1M/10M/100M profiles","POC-05 benchmark bundle",DataOps,proposed
+TR-013,NFR-CON-001,"Trino local five-query test","POC-05/08",BI/DataOps,proposed
+TR-014,NFR-CON-002,"No production capacity claim","Sensitivity matrix; owner input",Project Owner,unknown
+TR-015,NFR-SEC-001,"Per-workload identity/deny default","POC-04/08 negative tests",Security,confirmed_design
+TR-016,NFR-SEC-002,"External secrets and scans","POC-01 CI/image/log scan",Security/DataOps,confirmed_design
+TR-017,NFR-PRI-001,"Trino/BI RLS-CLS and no direct S3 access","POC-04/08",Governance/BI,confirmed_design
+TR-018,NFR-DQ-001,"dbt + Python baseline; Soda optional","POC-07",Governance,confirmed_design
+TR-019,NFR-OBS-001,"Prometheus/Grafana/OpenLineage; Loki trigger","POC-09",DataOps,confirmed_design
+TR-020,NFR-MNT-001,"Thin DAG; dbt/package boundaries","POC-06 architecture test",Architect,confirmed_design
+TR-021,NFR-REP-001,"Pinned Compose profiles and bootstrap","POC-01",DataOps,confirmed_design
+TR-022,NFR-CST-001,"No fabricated price; scenario cost","Budget/license input required",Project Owner,unknown
+TR-023,NFR-RET-001,"Kafka short replay + Iceberg policy scenarios","30d/1y/7y cost model",Governance,unknown
+TR-024,NFR-BI-001,"Superset baseline/Power BI optional parity","POC-08",BI Architect,confirmed_design
+TR-025,NFR-ML-001,"Iceberg curated PIT dataset; no model training","PIT/leakage dataset-card test",Data Architect,confirmed_design
+TR-026,AR-019,"Reject always-on full stack","Service footprint/toil gate",Architect,recommended
+TR-027,AR-022,"Canonical metrics outside BI","POC-08 parity",AE/BI,recommended
+TR-028,AR-024,"MySQL synthetic and selective CDC","ADR-001/003; POC-02",DE,confirmed_design
+TR-029,MinIO lifecycle risk,"Reject MinIO; SeaweedFS POC; S3 exit","Official archive evidence + POC-04",Architect,recommended

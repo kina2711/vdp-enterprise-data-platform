@@ -1,0 +1,113 @@
+registry_version: "1.0.0"
+status: "proposed_at_g6"
+rule: "CDE classification and controls apply to synthetic fields as if they were production-like."
+critical_data_elements:
+  - cde_id: "CDE-ID-001"
+    business_term: "Enterprise Customer Identifier"
+    domain: "customer_identity"
+    logical_fields: ["enterprise_customer_id", "customer_sk"]
+    classification: "confidential"
+    owner_role: "customer_owner"
+    steward_role: "customer_identity_steward"
+    critical_dimensions: ["uniqueness", "validity", "consistency", "auditability"]
+    controls: ["no_phone_as_key", "crosswalk_no_overlap", "merge_unmerge_ledger", "restricted_mapping"]
+  - cde_id: "CDE-PII-001"
+    business_term: "Customer Contact Evidence"
+    domain: "customer_identity"
+    logical_fields: ["phone", "email", "contact_token"]
+    classification: "restricted"
+    owner_role: "customer_owner"
+    steward_role: "customer_identity_steward"
+    critical_dimensions: ["validity", "privacy", "purpose", "timeliness"]
+    controls: ["hmac_tokenization", "consent_status", "column_access", "deletion_propagation", "no_mart_cleartext"]
+  - cde_id: "CDE-BIO-001"
+    business_term: "Biometric/FaceID Evidence"
+    domain: "operations_identity"
+    logical_fields: ["biometric_reference", "face_match_result", "match_confidence"]
+    classification: "restricted"
+    owner_role: "operations_owner"
+    steward_role: "customer_identity_steward"
+    critical_dimensions: ["privacy", "validity", "auditability"]
+    controls: ["no_template_in_analytics", "purpose_approval", "shortest_approved_retention", "access_audit"]
+  - cde_id: "CDE-BOOK-001"
+    business_term: "Booking Lifecycle Status and Time"
+    domain: "operations"
+    logical_fields: ["booking_status_code", "appointment_start_at", "checked_in_at", "completed_at", "cancelled_at"]
+    classification: "confidential"
+    owner_role: "operations_owner"
+    steward_role: "operations_steward"
+    critical_dimensions: ["completeness", "validity", "timeliness", "consistency"]
+    controls: ["state_transition", "old_update_capture", "timezone_version", "event_to_accumulating_reconciliation"]
+  - cde_id: "CDE-SALE-001"
+    business_term: "Signed Economic Sale Amount"
+    domain: "sales_finance"
+    logical_fields: ["signed_quantity", "signed_gross_amount", "signed_discount_amount", "signed_net_amount", "currency_code"]
+    classification: "confidential"
+    owner_role: "finance_owner"
+    steward_role: "finance_steward"
+    critical_dimensions: ["accuracy", "completeness", "consistency", "auditability"]
+    controls: ["currency_required", "sign_convention", "source_control_total", "return_original_link", "no_cross_currency_sum"]
+  - cde_id: "CDE-PAY-001"
+    business_term: "Payment and Cash-in Amount"
+    domain: "finance"
+    logical_fields: ["signed_paid_amount", "allocated_amount", "unallocated_amount", "cash_in_effective_at"]
+    classification: "restricted"
+    owner_role: "finance_owner"
+    steward_role: "finance_steward"
+    critical_dimensions: ["accuracy", "completeness", "timeliness", "reconciliation"]
+    controls: ["payment_allocation_balance", "effective_date_authority", "allocation_rule_version", "finance_approval"]
+  - cde_id: "CDE-COST-001"
+    business_term: "Cost and Margin Basis"
+    domain: "finance"
+    logical_fields: ["cogs_amount", "operating_cost_amount", "gross_margin_amount", "net_margin_amount", "cost_completeness_status"]
+    classification: "restricted"
+    owner_role: "finance_owner"
+    steward_role: "finance_steward"
+    critical_dimensions: ["accuracy", "completeness", "consistency"]
+    controls: ["no_missing_as_zero", "cost_source_authority", "allocation_version", "margin_equation"]
+  - cde_id: "CDE-INV-001"
+    business_term: "Inventory Movement and Position"
+    domain: "inventory"
+    logical_fields: ["signed_quantity", "inventory_value", "closing_quantity", "inventory_location_sk", "owner_sk"]
+    classification: "confidential"
+    owner_role: "supply_chain_owner"
+    steward_role: "inventory_steward"
+    critical_dimensions: ["accuracy", "completeness", "timeliness", "reconciliation"]
+    controls: ["movement_balance_equation", "snapshot_sem_additive", "ownership_required", "late_adjustment_restatement"]
+  - cde_id: "CDE-CARD-001"
+    business_term: "Service Card Entitlement Balance"
+    domain: "customer_loyalty"
+    logical_fields: ["issued_quantity", "consumed_quantity", "remaining_quantity", "valid_from", "valid_to"]
+    classification: "confidential"
+    owner_role: "loyalty_owner"
+    steward_role: "loyalty_steward"
+    critical_dimensions: ["accuracy", "completeness", "validity", "reconciliation"]
+    controls: ["entitlement_ledger_balance", "expiry_policy_version", "reverse_transfer_traceability"]
+  - cde_id: "CDE-HR-001"
+    business_term: "Enterprise Employee Identifier and Assignment"
+    domain: "workforce"
+    logical_fields: ["enterprise_employee_id", "employee_sk", "organization_sk", "valid_from", "valid_to"]
+    classification: "restricted"
+    owner_role: "hr_owner"
+    steward_role: "hr_steward"
+    critical_dimensions: ["uniqueness", "consistency", "privacy", "auditability"]
+    controls: ["source_crosswalk", "assignment_no_overlap", "termination_handling", "row_column_access"]
+  - cde_id: "CDE-MKT-001"
+    business_term: "Campaign Cost and Conversion Credit"
+    domain: "marketing"
+    logical_fields: ["spend_amount", "currency_code", "attributed_revenue", "attribution_model_version", "unmatched_conversion_count"]
+    classification: "confidential"
+    owner_role: "marketing_owner"
+    steward_role: "commercial_steward"
+    critical_dimensions: ["completeness", "accuracy", "consistency", "transparency"]
+    controls: ["api_page_completeness", "hierarchy_no_double_count", "attribution_version", "cost_completeness"]
+  - cde_id: "CDE-SEM-001"
+    business_term: "Governed KPI Value"
+    domain: "semantic"
+    logical_fields: ["metric_id", "metric_version", "numerator", "denominator", "time_basis", "quality_status"]
+    classification: "inherits_upstream"
+    owner_role: "metric_owner_by_domain"
+    steward_role: "analytics_steward"
+    critical_dimensions: ["consistency", "accuracy", "explainability", "reconciliation"]
+    controls: ["semantic_contract", "superset_powerbi_parity", "no_dashboard_local_business_formula", "owner_approval"]
+

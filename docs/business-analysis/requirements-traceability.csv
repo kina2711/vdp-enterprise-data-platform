@@ -1,0 +1,43 @@
+requirement_id,process_or_use_case,rule_ids,source_authority,target_model_or_component,test_or_acceptance,kpi_or_decision,owner,trace_status
+REQ-BA-001,Program guardrail,BR-GOV-003,SA-025,Generator + all environments,Provenance/no-real-data scan,Portfolio integrity,Project Owner,COMPLETE_DESIGN
+REQ-BA-002,BA lifecycle,BR-GOV-001;BR-GOV-002,All relevant,RTM/catalog,Orphan-link validation,Governed decisions,BA Lead,COMPLETE_DESIGN
+REQ-FR-001,UC-DP-001;UC-DP-002,BR-BOOK-001;BR-BOOK-002,SA-005;SA-024,fct_booking_event,Replay/idempotency integration,Freshness/completeness,Data Engineering,OWNER_DEPENDENCY
+REQ-FR-002,UC-BO-002;UC-DP-005,BR-BOOK-002;BR-BOOK-004,SA-006,fct_booking_event/snapshot,State transition scenarios,Booking status funnel,Operations,OWNER_DEPENDENCY
+REQ-FR-003,UC-BO-001..006,BR-BOOK-003,SA-005..008,booking/session/order/payment facts,Timestamp semantic tests,Wait/service/close time,Operations,PARTIAL
+REQ-FR-004,UC-BO-003..005,BR-BOOK-004..007,SA-006;SA-007,booking event/snapshot,Boundary UAT,Cancel/no-show rate,Operations,BLOCKED
+REQ-FR-005,UC-BO-008;UC-DP-012,BR-BI-002,Certified marts,Semantic + Superset/Power BI,RLS/drill UAT,Affected booking/employee,BI Product Owner,PARTIAL
+REQ-FR-006,UC-BO-009,BR-BI-001;BR-BI-003,Booking mart,Alert/action workflow,Alert game-day,SLA breach action,Operations,OWNER_DEPENDENCY
+REQ-FR-007,UC-BO-010,BR-ID-001;BR-ID-002,SA-001,dim_customer/identity bridge,Conflict/merge UAT,Unique customer journey,Data Governance,BLOCKED
+REQ-FR-008,Customer-service journey,BR-SALE-001..003;BR-FIN-001;BR-FIN-002,SA-011..014,order/line/payment/refund facts,Partial/overpay/refund UAT,Revenue/cash conversion,Sales/Finance,BLOCKED
+REQ-FR-009,Finance AR,BR-FIN-004;BR-FIN-005,SA-015,receivable snapshot,As-of/reconcile/bucket UAT,Overdue/aging action,Finance,BLOCKED
+REQ-FR-010,Inventory movement,BR-INV-001..003,SA-018;SA-019,inventory movement/balance,Roll-forward/transfer UAT,OOS/overstock/reorder,Inventory,PARTIAL
+REQ-FR-011,Loyalty lifecycle,BR-LOY-001..003,SA-021,loyalty transaction/tier,Ledger/as-of/tier UAT,Retention/loyalty action,Loyalty,BLOCKED
+REQ-FR-012,Marketing funnel,BR-MKT-001..004;BR-FIN-006;BR-FIN-007,SA-002..004;SA-016;SA-017,ad/lead/order/cost marts,Cross-source reconciliation,ROAS/ROI/net margin,Marketing/Finance,BLOCKED
+REQ-FR-013,Customer lifecycle,BR-CUS-001..003,SA-001;SA-011..017,customer analytical marts,Cohort/RFM/churn/CLV validation,Retention/CLV action,Customer,BLOCKED
+REQ-FR-014,Support lifecycle,BR-CS-001,SA-022,support ticket fact,SLA clock UAT,Response/resolution action,CSKH,BLOCKED
+REQ-AN-001,Decision dashboard,BR-BI-001,Certified Gold,Cube + BI tools,Decision-scenario UAT,What/cause/impact/action,BI Product Owner,PARTIAL
+REQ-AN-002,Analytics design,BR-BI-001,Certified Gold,Analytics specification,Peer review/MECE check,Driver/root cause,Analytics Lead,PARTIAL
+REQ-AN-003,BI consumption,BR-BI-002;BR-BI-003,Certified semantic,Cube/Superset/Power BI,Parity/security/freshness UAT,Consistent decisions,BI Architect,PARTIAL
+REQ-AN-004,Metric lifecycle,BR-GOV-002,SA-023,Semantic contracts,Metadata completeness + reconciliation,KPI governance,Metric Owner,OWNER_DEPENDENCY
+REQ-AN-005,AI-ready,BR-GOV-001,Certified marts,ML curated zone,Point-in-time/no-leakage test,Feature-ready reuse,AI Data Consumer,PLANNED
+REQ-DQ-001,UC-DP-008,BR-GOV-001,All CDE sources,GE/dbt tests,CDE DQ suite,DQ SLO,Data Steward,PARTIAL
+REQ-DQ-002,UC-DP-009,BR-GOV-001,All pipelines,Quarantine/issue workflow,Failure disposition UAT,DQ incident action,Data Governance,PARTIAL
+REQ-GOV-001,UC-DP-010,BR-GOV-001,All certified sources,OpenMetadata,Metadata completeness,Discovery/trust,Data Governance,PARTIAL
+REQ-GOV-002,UC-DP-011;012,BR-ID-003;BR-BI-002,SA-001,Policy/masking/RLS,Access/privacy tests,Safe decision access,Privacy/Security,PARTIAL
+REQ-GOV-003,UC-DP-003,BR-GOV-001,Schema Registry,Contracts + CI,Compatibility tests,Safe producer change,Data Engineering,PARTIAL
+REQ-GOV-004,UC-DP-015,BR-ID-002;BR-FIN-002,Governed sources,Audit store,Audit completeness,Accountability,Governance/Security,PARTIAL
+REQ-NFR-001,UC-DP-002,BR-BOOK-002;BR-INV-001;BR-LOY-001,SA-024,Raw/stream processing,Replay equivalence,Reliable data,Data Engineering,PARTIAL
+REQ-NFR-002,UC-DP-013,BR-BI-003,All tiered assets,Prometheus + semantic status,Fresh/stale scenarios,Timely decisions,Platform Owner,PARTIAL
+REQ-NFR-003,UC-DP-013;014,BR-GOV-001,All components,OTel/Prometheus/Loki/lineage,Trace game-day,MTTD/MTTR,DataOps,PARTIAL
+REQ-NFR-004,UC-DP-011,BR-ID-003;BR-BI-002,All systems,RBAC/secrets/encryption,Security validation,Risk reduction,Security,PARTIAL
+REQ-NFR-005,Platform operations,BR-BI-003,Gold/Semantic/BI,Trino workload groups,Concurrency benchmark,BI latency,Platform Owner,PLANNED
+REQ-NFR-006,UC-DP-016,BR-GOV-001,All modules,Repo/docs/runbooks,Readiness review,Change lead time,Architecture,PARTIAL
+REQ-NFR-007,Platform FinOps,BR-GOV-001,Telemetry,Cost allocation,Cost/budget checks,Cost per workload,Platform FinOps,PLANNED
+REQ-NFR-008,UC-DP-014,BR-GOV-001,Stateful stores,Backup/restore/DR,Restore drill,RPO/RTO,DataOps,OWNER_DEPENDENCY
+REQ-NFR-009,Developer bootstrap,BR-GOV-003,Container images,Docker Compose,Clean-machine test,Reproducibility,DataOps,PARTIAL
+REQ-NFR-010,Capacity planning,BR-GOV-004,Synthetic generator,Lakehouse/Trino,Scale profile,Throughput/latency,Architecture,PLANNED
+REQ-OPS-001,Pull request,BR-GOV-001,Repository,GitHub Actions,Required-check test,Deployment safety,DataOps,PARTIAL
+REQ-OPS-002,UC-DP-013;014,BR-BI-003,Observability signals,Alertmanager/runbooks,Game-day UAT,MTTA/MTTR,DataOps,PARTIAL
+REQ-OPS-003,Release flow,BR-GOV-001,Artifact registry,CI/CD environments,Promotion/rollback,Release reliability,DataOps,PLANNED
+REQ-BA-003,Owner signoff,All BLOCKED rules,Relevant SA rows,No publish until approved,UAT/signoff,Semantic trust,BA Lead,OWNER_DEPENDENCY
+REQ-BA-004,Change control,BR-GOV-001;BR-GOV-002,Decision log,Versioned docs/contracts,Trace sample audit,Controlled change,BA Lead,COMPLETE_DESIGN

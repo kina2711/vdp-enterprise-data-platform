@@ -1,0 +1,26 @@
+﻿gap_id,muc_do,chu_de,khoang_trong_da_quan_sat,tac_dong,owner_de_xuat,trang_thai
+MAP-001,Nghiêm trọng,Định nghĩa Oracle view của Menard,Monolith chỉ cho biết tên/output của Oracle retail view; thiếu join OLTP bên dưới,Không thể xác nhận lineage OLTP table→staging,Source DBA / Data Architect,đang_mở
+MAP-002,Nghiêm trọng,Target DAG động/chưa phân giải,Một số DAG dựng tên target từ config hoặc giá trị runtime,"DDL, ownership và consumer lineage chưa đầy đủ",Data Engineering,đang_mở
+MAP-003,Nghiêm trọng,Change capture của booking,Query hiện tại lấy dòng tạo hôm nay và loại cancelled row,Có thể bỏ sót update/cancel của booking cũ,Vận hành / Source Owner,đang_mở
+MAP-004,Nghiêm trọng,Enterprise identity của khách hàng,"Phone/mobile/source code được dùng không nhất quán giữa brand, FaceID, Pancake và ERP","Rủi ro false merge/split, attribution và PII",Customer Steward,đang_mở
+MAP-005,Cao,Độ đầy đủ Pancake API,Implementation active chỉ lấy page một; cursor code bị comment,Tập lead/contact có thể không đầy đủ,Marketing / API Owner,đang_mở
+MAP-006,Nghiêm trọng,Phân bổ doanh thu cash-in,Domain nêu revenue theo cash-in; Tableau có formula phân bổ và division rule chưa giải thích,"Có thể sai revenue, payroll và margin",Tài chính / HR Compensation,đang_mở
+MAP-007,Nghiêm trọng,Liên kết refund với sale gốc,Return có thể xảy ra sau order gốc và làm sai first purchase đơn giản,"Customer lifecycle, revenue và retention có thể sai",Tài chính / Bán hàng,đang_mở
+MAP-008,Cao,Attribution booking→sale,"Tableau dùng date window, rank và source-code heuristic",Online conversion và credit nhân viên/shop có thể double count,Vận hành / Marketing,đang_mở
+MAP-009,Cao,Vòng đời service card,Extract hiện tại nhấn mạnh remaining quantity/current status,"Thiếu đầy đủ history issue, entitlement, consume, transfer, lock, expiry và recovery",Loyalty / Vận hành,đang_mở
+MAP-010,Cao,Underlying item của voucher/E-code,E-code mapping thủ công tách rời partner voucher settlement rule,"Inventory, liability và indirect revenue chưa truy vết nhất quán",Sản phẩm / Tài chính,đang_mở
+MAP-011,Cao,Internal cross-brand và consignment,Exclusion/ownership rule có tài liệu nhưng chưa governance end-to-end,Có thể ghi cao consolidated external revenue và inventory ownership,Tài chính / Chuỗi cung ứng,đang_mở
+MAP-012,Cao,Inventory movement so với position,Hiện có stock daily/full/before-join/pivot/aging asset,Snapshot/additivity và reconciliation semantics mơ hồ,Inventory Steward,đang_mở
+MAP-013,Cao,Identity và lịch sử nhân viên,Odoo/ERP left join theo employee code; bảng downstream bị destructive replace,Có thể mất transfer/contract và historical accountability,HR Steward,đang_mở
+MAP-014,Cao,Authority của manual master data,"Excel/FTP điều khiển E-code, target, định biên và hierarchy",Thiếu approval/version/effective-date contract,Business Owner / Governance,đang_mở
+MAP-015,Cao,Consumer và control của Tableau output,Biết tên published extract nhưng chưa có ownership của dashboard/user/action,"Không thể xác nhận KPI adoption, SLA hoặc retirement",BI Owner,đang_mở
+MAP-016,Cao,Embedded file Tableau bị chặn,Hai flow lớn có spreadsheet nhúng và cố ý không mở,Provenance của một số rule còn unknown,Business Owner / Governance,đang_mở
+MAP-017,Cao,Authoritative key/type trong DDL,79/83 DDL thiếu explicit constraint được parse; generic type phổ biến,"Không thể cưỡng chế uniqueness, FK, schema evolution và contract test",Source DBA / Data Architect,đang_mở
+MAP-018,Trung bình,Schema drift tại staging,Năm staging profile khác DDL được cung cấp,Runtime schema và deployment DDL không nhất quán,Data Engineering,đang_mở
+MAP-019,Nghiêm trọng,Đường cơ sở NFR,"Chưa có volume, change rate, freshness, concurrency, availability và RPO/RTO production",Không thể chấm technology/scale decision đáng tin cậy,Chủ dự án / Architect,đang_mở
+MAP-020,Cao,Authority về currency/timezone/date,"Code trộn source timestamp, UTC+7 thủ công, CURRENT_DATE và business date",Cửa sổ không tái lập và rủi ro reconciliation xuyên domain,Tài chính / Data Architect,đang_mở
+MAP-021,Cao,Data quality/control total,"Chưa có reconciliation catalog được duyệt xuyên source, staging, Tableau và finance/operations",Không thể kiểm chứng an toàn legacy output,Data Governance / Owner,đang_mở
+MAP-022,Cao,Nguồn Ads và operating cost,Mục tiêu marketing cần Ads/Pancake/ERP COGS và operating cost nhưng chưa được cung cấp,Không thể publish ROI/net margin analytics,Marketing / Tài chính,đang_mở
+MAP-023,Nghiêm trọng,Ownership secret và access,Credential/fallback được nhúng hoặc phụ thuộc file trong DAG,Rủi ro unauthorized access và credential leakage,Security / DataOps,đang_mở
+MAP-024,Cao,"Retention, backup và disaster recovery",Có backup table nhưng thiếu bằng chứng backup/restore cấp platform,Recovery capability chưa biết,DataOps,đang_mở
+MAP-025,Cao,Event contract cho reverse ETL,"Feed Vita/Booking/N8N dùng truncate/rebuild, positional insert hoặc dynamic target",Replay và duplicate side effect mơ hồ,Integration Owner,đang_mở

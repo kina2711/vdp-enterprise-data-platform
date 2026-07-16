@@ -1,0 +1,243 @@
+phien_ban: "1.0"
+ngay_lap: "2026-07-16"
+trang_thai: "de_xuat_cho_G2"
+quy_uoc_trang_thai:
+  confirmed: "Đã được chủ dự án hoặc guardrail xác nhận"
+  proposed: "Giá trị kiến trúc đề xuất, cần phê duyệt hoặc benchmark"
+  unknown: "Chưa có bằng chứng; không được giả định trong ADR"
+
+service_classes:
+  OP-1:
+    ten: "Vận hành ưu tiên"
+    vi_du: "Selected booking, check-in, sale/payment state và exception queue"
+  OP-2:
+    ten: "Vận hành thông thường"
+    vi_du: "Customer, inventory, employee và sales operational views"
+  AN-1:
+    ten: "Phân tích theo kỳ"
+    vi_du: "Finance, loyalty, marketing, executive và AI-ready datasets"
+
+nfr:
+  - id: NFR-SCP-001
+    nhom: scope
+    yeu_cau: "Platform là hệ thống greenfield độc lập; không migration/rebuild/replacement estate tham chiếu."
+    trang_thai: confirmed
+    muc_tieu: "100% tài liệu, code, demo và architecture claim tuân DEC-POS-001."
+    owner: "Project Owner / Architect"
+    kiem_chung: "README, ADR, diagram và release claim review."
+
+  - id: NFR-DAT-001
+    nhom: data_boundary
+    yeu_cau: "Runtime, test, demo và benchmark chỉ sử dụng dữ liệu synthetic độc lập."
+    trang_thai: confirmed
+    muc_tieu: "Không read/copy/import từ VDP_Base/dataset; không real row trong artifact/log/image."
+    owner: "Governance / DataOps"
+    kiem_chung: "CI provenance/path scan và clean-machine test."
+
+  - id: NFR-CAP-001
+    nhom: operating_capacity
+    yeu_cau: "Một người có thể vận hành baseline với 15–20 giờ/tuần."
+    trang_thai: confirmed
+    muc_tieu: "Core profile ít stateful service; optional capability bật theo profile/gate."
+    owner: "Project Owner / Architect"
+    kiem_chung: "Toil log, bootstrap/upgrade/restore duration và WIP limit."
+
+  - id: NFR-FRE-001
+    nhom: freshness
+    service_class: OP-1
+    yeu_cau: "Selected Booking events có freshness P95 không quá 15 phút từ source commit tới mart publish."
+    trang_thai: proposed
+    owner: "Operations Owner / DE"
+    can_cu: "Menard reference schedule khoảng 15 phút; A-004 chỉ chọn selected events."
+    kiem_chung: "Synthetic event timestamps và end-to-end freshness SLI."
+    chan_phase_3: true
+
+  - id: NFR-FRE-002
+    nhom: freshness
+    service_class: OP-2
+    yeu_cau: "Operational data product thông thường có freshness P95 không quá 2 giờ."
+    trang_thai: proposed
+    owner: "Domain Owner / DE"
+    kiem_chung: "Source-to-publish watermark lag."
+
+  - id: NFR-FRE-003
+    nhom: freshness
+    service_class: AN-1
+    yeu_cau: "Daily analytical product hoàn tất trước 07:00 theo Asia/Ho_Chi_Minh cho business date trước."
+    trang_thai: proposed
+    owner: "Finance/Analytics Owner"
+    kiem_chung: "Scheduled synthetic close và mart freshness test."
+
+  - id: NFR-AVL-001
+    nhom: availability
+    service_class: OP-1
+    yeu_cau: "Production-reference target availability 99.5% theo tháng cho read path của Booking decision product."
+    trang_thai: proposed
+    owner: "DataOps / Operations Owner"
+    luu_y: "Không áp dụng như claim cho local Compose."
+    kiem_chung: "SLI uptime/query success sau implementation."
+
+  - id: NFR-AVL-002
+    nhom: availability
+    service_class: OP-2
+    yeu_cau: "Production-reference target availability 99.0% theo tháng."
+    trang_thai: proposed
+    owner: "DataOps / Domain Owner"
+    kiem_chung: "SLI theo published dataset/query endpoint."
+
+  - id: NFR-RCV-001
+    nhom: recovery
+    service_class: OP-1
+    yeu_cau: "RPO không quá 15 phút; RTO không quá 4 giờ."
+    trang_thai: proposed
+    owner: "DataOps / Operations Owner"
+    kiem_chung: "Restore + replay drill có timestamp và control total."
+
+  - id: NFR-RCV-002
+    nhom: recovery
+    service_class: OP-2
+    yeu_cau: "RPO không quá 2 giờ; RTO không quá 8 giờ."
+    trang_thai: proposed
+    owner: "DataOps / Domain Owner"
+    kiem_chung: "Restore/rebuild test."
+
+  - id: NFR-RCV-003
+    nhom: recovery
+    service_class: AN-1
+    yeu_cau: "RPO/RTO không quá 24 giờ, trừ finance closed-period contract có yêu cầu cao hơn."
+    trang_thai: proposed
+    owner: "DataOps / Finance Owner"
+    kiem_chung: "Backup restore và deterministic model rebuild."
+
+  - id: NFR-COR-001
+    nhom: correctness
+    yeu_cau: "Retry, restart và replay không tạo logical duplicate hoặc mất insert/update/delete."
+    trang_thai: confirmed
+    muc_tieu: "100% scenario MVP pass snapshot/update/delete/tombstone/restart/replay."
+    owner: "Data Engineering"
+    kiem_chung: "Integration/failure-injection tests và control totals."
+
+  - id: NFR-COR-002
+    nhom: correctness
+    yeu_cau: "Published mart reconcile với synthetic source ledger trong tolerance được business owner duyệt."
+    trang_thai: confirmed
+    muc_tieu: "Tolerance mặc định bằng 0 cho count/key; monetary tolerance phải có currency/rounding policy."
+    owner: "Analytics Engineering / Business Owner"
+    kiem_chung: "Reconciliation suite."
+
+  - id: NFR-TIM-001
+    nhom: temporal
+    yeu_cau: "Giữ riêng source event time, ingestion time, processing time và business date; timezone chuẩn Asia/Ho_Chi_Minh trừ contract khác."
+    trang_thai: proposed
+    owner: "Data Architect / Finance Owner"
+    kiem_chung: "Temporal/late/out-of-order/backfill tests."
+
+  - id: NFR-SCL-001
+    nhom: scalability
+    yeu_cau: "Logical design hỗ trợ retained transactional facts tới 1 tỷ dòng mà không đổi business contract."
+    trang_thai: proposed
+    owner: "Architect / Data Engineering"
+    luu_y: "Đây là design ceiling, không phải benchmark claim trên laptop."
+    kiem_chung: "Phase 3 storage/query POC và scale architecture review."
+    chan_phase_3: true
+
+  - id: NFR-SCL-002
+    nhom: benchmark_profiles
+    yeu_cau: "POC có profile nhỏ 1 triệu, trung bình 10 triệu và lớn 100 triệu fact rows; 1 tỷ được đánh giá bằng scale-out/design evidence nếu hardware không đủ."
+    trang_thai: proposed
+    owner: "Architect / DataOps"
+    kiem_chung: "Synthetic benchmark report, resource/cost/latency curve."
+
+  - id: NFR-CON-001
+    nhom: concurrency
+    yeu_cau: "Local core profile hỗ trợ tối thiểu 5 concurrent BI queries mà không làm ingestion/reconciliation fail."
+    trang_thai: proposed
+    owner: "BI Architect / DataOps"
+    kiem_chung: "Concurrent synthetic query test."
+
+  - id: NFR-CON-002
+    nhom: concurrency
+    yeu_cau: "Production-reference concurrency và user count thực tế."
+    trang_thai: unknown
+    owner: "Project Owner / BI Owner"
+    han_dong_gap: "Định nghĩa persona, dashboard cadence và concurrent sessions trước ADR query/BI."
+    chan_phase_3: true
+
+  - id: NFR-SEC-001
+    nhom: security
+    yeu_cau: "Deny-by-default, least privilege, per-workload identity và không shared admin credential."
+    trang_thai: confirmed
+    owner: "Security / DataOps"
+    kiem_chung: "Access matrix, negative tests, audit review."
+
+  - id: NFR-SEC-002
+    nhom: security
+    yeu_cau: "Secret không nằm trong repository, image, log, BI artifact hoặc generated fixture."
+    trang_thai: confirmed
+    owner: "Security / DataOps"
+    kiem_chung: "Pre-commit/CI/image/log scans và rotation drill."
+
+  - id: NFR-PRI-001
+    nhom: privacy
+    yeu_cau: "PII, HR, finance và biometric-like synthetic data được classification, masking/RLS/CLS, purpose và retention như dữ liệu nhạy cảm."
+    trang_thai: confirmed
+    owner: "Governance / Security"
+    kiem_chung: "Policy tests trong Superset và Power BI optional path."
+
+  - id: NFR-DQ-001
+    nhom: data_quality
+    yeu_cau: "Critical asset có schema, freshness, key, relationship, accepted-value và business reconciliation control."
+    trang_thai: confirmed
+    owner: "Governance / DE / AE"
+    kiem_chung: "DQ-as-code, alert owner và remediation evidence."
+
+  - id: NFR-OBS-001
+    nhom: observability
+    yeu_cau: "Quan sát infrastructure, pipeline và data outcome; alert có severity, owner, impact và runbook."
+    trang_thai: confirmed
+    owner: "DataOps / Domain Owner"
+    kiem_chung: "Failure injection và alert-routing test."
+
+  - id: NFR-MNT-001
+    nhom: maintainability
+    yeu_cau: "Business transform tách khỏi orchestration; module/contract/test có owner và version."
+    trang_thai: confirmed
+    owner: "Architect / DE / AE"
+    kiem_chung: "Repository boundary review và DAG complexity check."
+
+  - id: NFR-REP-001
+    nhom: reproducibility
+    yeu_cau: "Clean machine dựng source synthetic→pipeline→mart→dashboard bằng runbook và pinned artifact."
+    trang_thai: confirmed
+    owner: "DataOps / Project Owner"
+    kiem_chung: "Independent clean-machine execution."
+
+  - id: NFR-CST-001
+    nhom: cost
+    yeu_cau: "Hardware/cloud/license budget tối đa."
+    trang_thai: unknown
+    owner: "Project Owner"
+    han_dong_gap: "Xác nhận local hardware, cloud allowance và Power BI license trước ADR."
+    chan_phase_3: true
+
+  - id: NFR-RET-001
+    nhom: retention
+    yeu_cau: "Raw, core, audit, backup, BI cache và AI-ready retention theo class."
+    trang_thai: unknown
+    owner: "Governance / Business Owner"
+    han_dong_gap: "Phase 6 chốt policy; Phase 3 dùng scenario 30 ngày/1 năm/7 năm để so cost."
+
+  - id: NFR-BI-001
+    nhom: bi
+    yeu_cau: "Superset là OSS baseline; Power BI optional; dual BI phải metric và security parity."
+    trang_thai: confirmed
+    owner: "BI Architect / Analytics Engineering"
+    kiem_chung: "Shared synthetic fixture, semantic query và RLS parity tests."
+
+  - id: NFR-ML-001
+    nhom: ai_ready
+    yeu_cau: "Feature-ready dataset point-in-time correct, có observation/label time, owner, purpose, retention và leakage test; không train model."
+    trang_thai: confirmed
+    owner: "Data Architect / Governance"
+    kiem_chung: "Dataset card, PIT và leakage tests."
+

@@ -1,0 +1,76 @@
+contract_spec_version: "1.0.0"
+contract_id: "contract.<domain>.<asset>"
+asset_id: "dp.<domain>.<asset>"
+contract_version: "0.1.0"
+status: "draft"
+scope: "greenfield-synthetic-only"
+ownership:
+  business_owner_role: "<role>"
+  steward_role: "<role>"
+  technical_owner_role: "<role>"
+  producer_role: "<role>"
+  consumer_roles: []
+purpose:
+  business_objective: "<objective>"
+  supported_decisions: []
+  prohibited_uses:
+    - "Use real rows from VDP_Base/dataset"
+    - "Infer person identity from phone alone"
+grain:
+  declaration: "One row/event for ..."
+  unique_key: []
+  source_business_key_scope: []
+schema:
+  fields:
+    - name: "<field_name>"
+      type: "<logical_type>"
+      nullable: false
+      business_definition: "<definition>"
+      classification: "internal"
+      cde_id: null
+      allowed_values: null
+      unit: null
+      semantic_role: "attribute"
+time_semantics:
+  primary_business_time: "<field>"
+  secondary_time_roles: []
+  source_timezone: "OWNER_APPROVAL_REQUIRED"
+  business_cutoff: "OWNER_APPROVAL_REQUIRED"
+  ingestion_time: "ingested_at"
+  processing_time: "processed_at"
+change_semantics:
+  mode: "cdc|incremental|batch_api|file"
+  ordering_scope: "<scope>"
+  update_behavior: "<behavior>"
+  delete_behavior: "<behavior>"
+  late_data_policy: "<policy_id>"
+  replay_key: "<key>"
+  backfill_policy: "<policy_id>"
+service_levels:
+  freshness_target: "NFR_OR_OWNER_APPROVAL_REQUIRED"
+  availability_target: "NFR_OR_OWNER_APPROVAL_REQUIRED"
+  volume_hypothesis: "UNKNOWN_UNTIL_POC"
+security:
+  asset_classification: "confidential"
+  purposes: []
+  access_policy_id: "access.<domain>.<asset>"
+  masking_policy_id: "masking.default"
+  retention_class: "OWNER_APPROVAL_REQUIRED"
+quality:
+  rule_ids: []
+  reconciliation_control_ids: []
+  quarantine_policy: "dq.quarantine.default"
+  critical_failure_behavior: "block_publication"
+lineage:
+  upstream_asset_ids: []
+  downstream_exposure_ids: []
+  runtime_lineage_required: true
+compatibility:
+  policy: "backward_for_minor_major_for_breaking"
+  notice_period: "OWNER_APPROVAL_REQUIRED"
+  deprecation_policy: "governance.asset_deprecation"
+acceptance:
+  synthetic_scenarios: []
+  required_evidence: ["schema_test", "quality_test", "lineage_check", "access_check", "reconciliation"]
+  approver_roles: ["business_owner_role", "steward_role", "data_architect"]
+

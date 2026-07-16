@@ -1,0 +1,41 @@
+doc_id,wp_id,target_path,purpose,required_sections,owner,acceptance,status
+DOC-001,WP-010,docs/program/execution-handbook.md,"Cách vận hành work package/gate/WIP","State; DoR; DoD; waiver; escalation; evidence",Project Owner,"Các trạng thái và quyền quyết định không mơ hồ",PLANNED
+DOC-002,WP-011,README.md,"Entry point dự án greenfield","Positioning; architecture; quickstart; synthetic data; evidence; limitations",Project Owner,"Không migration/rebuild wording; clean path tested",PLANNED
+DOC-003,WP-011,docs/development/local-quickstart.md,"Bootstrap local","Prerequisite; install; config; tasks; troubleshoot; teardown",DataOps,"Người mới chạy được từ clean checkout",PLANNED
+DOC-004,WP-012,docs/runbooks/local-platform.md,"Vận hành Compose profiles","Start/readiness/stop/reset/volume/failure/resource",DataOps,"Mỗi command có expected state và safe reset",PLANNED
+DOC-005,WP-013,docs/development/ci-quality-gates.md,"Giải thích required checks","Impact routing; pass/fail; evidence; override",DataOps,"Khớp workflow thực tế",PLANNED
+DOC-006,WP-014,docs/releases/evidence-bundle-standard.md,"Evidence manifest và claim levels","Schema; storage; sanitization; provenance; retention",Governance,"Auditor tái lập được build/test claim",PLANNED
+DOC-007,WP-020,docs/source-contracts/synthetic-booking.md,"Booking source semantics","Grain/key/time/state/change/delete/owner",Operations Owner,"Signed; no MUST unknown",BLOCKED_BY_OWNER
+DOC-008,WP-021,docs/synthetic-data/generator-design.md,"Thiết kế generator độc lập","Entities; distributions; clock; seed; lifecycle; provenance",Data Engineering,"Không dùng real row/value derivation",PLANNED
+DOC-009,WP-022,docs/synthetic-data/scenario-catalog.md,"Happy/boundary/failure expected results","Scenario ID; precondition; events; expected; coverage",BA Lead,"Trace tới UAT/rules",BLOCKED_BY_OWNER
+DOC-010,WP-024,docs/synthetic-data/scale-profiles.md,"Volume/skew/seasonality profiles","Small/medium/stress; resource; intended tests",Architecture,"Không claim production distribution",PLANNED
+DOC-011,WP-030,docs/poc/lakehouse-interoperability-report.md,"Kết quả POC component versions","Matrix; commands; results; limits; ADR impact",Architecture,"Evidence raw sanitized và conclusion reproducible",PLANNED
+DOC-012,WP-031,docs/runbooks/cdc-connector-operations.md,"CDC lifecycle","Deploy; snapshot; restart; offset; schema; DLQ; rollback",Data Engineering,"Failure scenarios tested",PLANNED
+DOC-013,WP-032,docs/data-products/bronze-booking-cdc.md,"Bronze contract/lineage","Envelope; partition; retention; replay; security; DQ",Data Engineering,"Catalog metadata complete",PLANNED
+DOC-014,WP-033,docs/data-products/silver-booking.md,"Canonical booking semantics","Dedup; ordering; transition; late/delete; current state",Data Engineering,"Matches approved rules and tests",BLOCKED_BY_OWNER
+DOC-015,WP-034,docs/runbooks/booking-pipeline.md,"Airflow operation/backfill","Schedule; data interval; dependencies; retry; backfill; alert",Data Engineering,"Operator can recover known failures",PLANNED
+DOC-016,WP-040,docs/business-rules/booking-state-and-sla.md,"Owner decision pack","State matrix; thresholds; walk-in; branch/employee; version",Operations Owner,"All Booking MUST blockers closed",BLOCKED_BY_OWNER
+DOC-017,WP-041,docs/data-products/booking-operations-model.md,"Fact/dim/mart specification","Grain; keys; measures; joins; incremental; reconciliation",Analytics Engineering,"Model-doc-code parity",PLANNED
+DOC-018,WP-042,docs/metrics/booking-kpi-catalog.md,"KPI/driver/action contracts","Decision; formula; time; filters; target; owner; action",Metric Owner,"Owner-approved; trace complete",BLOCKED_BY_OWNER
+DOC-019,WP-043,docs/dashboards/booking-operations-spec.md,"Dashboard UX/decision design","Persona; questions; MECE tree; wireframe; drill; RLS; action",BI Product Owner,"What/cause/impact/action validated",PLANNED
+DOC-020,WP-044,docs/uat/booking-release-signoff.md,"UAT execution record","Build/seed; scenarios; evidence; defects; sign-off",Operations Owner,"0 Sev1/2 and all MUST pass",PLANNED
+DOC-021,WP-050,docs/governance/customer-identity-policy.md,"Identity authority and stewardship","Evidence; match; conflict; survivorship; merge/unmerge; audit",Data Governance,"Privacy/owner approval",BLOCKED_BY_OWNER
+DOC-022,WP-051,docs/data-products/conformed-core.md,"Customer/product/branch/employee contracts","Grain; SCD; role keys; access; conformance",Data Governance,"Cross-domain tests pass",PLANNED
+DOC-023,WP-052,docs/metrics/customer-analytics-catalog.md,"Cohort/RFM/retention/churn/CLV definitions","Window; horizon; basis; owner; limitations; action",Customer Owner,"No ambiguous churn/CLV",BLOCKED_BY_OWNER
+DOC-024,WP-053,docs/data-products/loyalty-decision-product.md,"Loyalty ledger/tier/economics","Transactions; expiry; tier; redemption; cost; UAT",Loyalty Owner,"Ledger and metric contracts approved",BLOCKED_BY_OWNER
+DOC-025,WP-060,docs/business-rules/finance-inventory-authority.md,"Finance/inventory rule pack","Order/payment/refund/revenue/cost/AR/movement/UOM",Finance/Inventory Owners,"Authority/control totals/tolerance signed",BLOCKED_BY_OWNER
+DOC-026,WP-061,docs/data-products/sales-payment-cost-ledgers.md,"Ledger specifications","Grain; status; currency; dates; link; reconcile; late",Finance Owner,"No cash/revenue/cost semantic mixing",BLOCKED_BY_OWNER
+DOC-027,WP-062,docs/metrics/finance-kpi-catalog.md,"AR/revenue/margin metrics","As-of; bucket; recognition; allocation; version; action",Finance Owner,"Control total and owner approval",BLOCKED_BY_OWNER
+DOC-028,WP-063,docs/data-products/inventory-decision-product.md,"Movement/balance/replenishment","Movement types; checkpoint; transfer; variance; action",Inventory Owner,"Roll-forward/reorder rules approved",BLOCKED_BY_OWNER
+DOC-029,WP-070,docs/source-contracts/ads-and-pancake.md,"API contract assessment","Object/grain/key/time/currency/rate/history/security/mock",Marketing Owner,"Spike and mock prove contract",BLOCKED_BY_OWNER
+DOC-030,WP-072,docs/analytics/marketing-attribution-and-margin.md,"Marketing analysis spec","Problem; hypotheses; lineage; model/window; limits; recommendations",Marketing/Finance Owners,"Versioned attribution and cross-source reconcile",BLOCKED_BY_OWNER
+DOC-031,WP-080,docs/governance/certified-product-checklist.md,"Enforce publication lifecycle","Owner; contract; glossary; lineage; DQ; SLO; access; evidence",Data Governance,"Automated policy matches checklist",PLANNED
+DOC-032,WP-081,docs/runbooks/data-quality-incident.md,"DQ quarantine/remediation","Severity; routing; disposition; republish; evidence",Data Governance,"Forced failure drill pass",PLANNED
+DOC-033,WP-082,docs/runbooks/platform-incident.md,"Cross-layer incident response","Severity; diagnosis; LKG; recovery; communication; PIR",Platform Owner,"Game-day evidence",PLANNED
+DOC-034,WP-083,docs/security/access-and-privacy-runbook.md,"Provision/review/revoke/break-glass/privacy","RLS/CLS; PII; secrets; audit; retention; legal hold",Security Owner,"Negative/access review tests pass",BLOCKED_BY_OWNER
+DOC-035,WP-084,docs/runbooks/backup-restore-dr.md,"Backup/restore/replay/DR execution","Scope; order; RPO/RTO; verify; abort; evidence",Platform Owner,"Independent restore drill",BLOCKED_BY_OWNER
+DOC-036,WP-085,docs/operations/capacity-performance-cost-report.md,"Evidence-based capacity decisions","Profiles; results; bottleneck; tuning; budget; triggers",Architecture,"Reproducible results and no false scale claim",PLANNED
+DOC-037,WP-090,docs/analytics/executive-decision-product.md,"Executive driver/action view","Certified inputs; MECE; drill; action; parity; UAT",Project Owner,"No draft metric and owner sign-off",BLOCKED_BY_OWNER
+DOC-038,WP-090,docs/data-products/ai-ready-curated.md,"Point-in-time curated data contract","Purpose; entity; cutoff; labels; leakage; privacy; limitations",AI Data Consumer,"Point-in-time/no-leakage tests",PLANNED
+DOC-039,WP-100,docs/releases/v1-release-notes.md,"Release scope and evidence","Included/excluded; claims; known risks; upgrade/rollback",Project Owner,"Every claim linked to evidence",PLANNED
+DOC-040,WP-100,docs/portfolio/case-study.md,"Human-readable portfolio narrative","Problem; independent design; trade-offs; build; evidence; lessons",Project Owner,"Greenfield/synthetic-only framing",PLANNED

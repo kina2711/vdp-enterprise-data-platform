@@ -1,0 +1,57 @@
+field_id,logical_asset,field_name,business_name,definition,logical_type,nullable,key_role,classification,cde,steward,status,validation
+DD-001,dim_customer,customer_sk,Khóa thay thế khách hàng,Khóa nội bộ phân tích không chứa PII,BIGINT,false,PK,INTERNAL,yes,Data Governance,PROPOSED,unique_not_null
+DD-002,dim_customer,customer_bk,Khóa nghiệp vụ khách hàng,Định danh nguồn được namespace theo system,STRING,false,BK,CONFIDENTIAL,yes,Data Governance,BLOCKED_BY_OWNER,source_authority_required
+DD-003,dim_customer,customer_status,Trạng thái khách hàng,Trạng thái hiệu lực được owner định nghĩa,STRING,true,ATTRIBUTE,INTERNAL,yes,Customer,BLOCKED_BY_OWNER,accepted_values_versioned
+DD-004,dim_customer,valid_from,Hiệu lực từ,Thời điểm phiên bản bắt đầu hiệu lực,TIMESTAMP_TZ,false,SCD,INTERNAL,yes,Data Governance,PROPOSED,not_null
+DD-005,dim_customer,valid_to,Hiệu lực đến,Thời điểm phiên bản hết hiệu lực,TIMESTAMP_TZ,true,SCD,INTERNAL,yes,Data Governance,PROPOSED,greater_than_valid_from
+DD-006,bridge_customer_identity,identity_type,Loại bằng chứng định danh,Phone email external ID hoặc loại được quản trị,STRING,false,ATTRIBUTE,SENSITIVE,yes,Data Governance,PROPOSED,accepted_values
+DD-007,bridge_customer_identity,identity_hash,Giá trị định danh băm,Giá trị đã chuẩn hóa và băm theo policy,STRING,false,BK,RESTRICTED,yes,Privacy,PROPOSED,format_and_uniqueness_scoped
+DD-008,bridge_customer_identity,confidence_score,Độ tin cậy liên kết,Điểm bằng chứng không đồng nghĩa auto-merge,DECIMAL,true,ATTRIBUTE,INTERNAL,no,Data Governance,PROPOSED,between_0_1
+DD-009,fct_lead_event,lead_bk,Khóa lead,Định danh lead tại source,STRING,false,BK,CONFIDENTIAL,yes,Marketing,BLOCKED_BY_OWNER,unique_with_source
+DD-010,fct_lead_event,lead_event_type,Loại sự kiện lead,Created qualified status_changed converted,STRING,false,DEGENERATE,INTERNAL,yes,Marketing,BLOCKED_BY_OWNER,accepted_values_versioned
+DD-011,fct_lead_event,campaign_sk,Khóa campaign,Liên kết campaign chuẩn hóa,BIGINT,true,FK,INTERNAL,yes,Marketing,PROPOSED,relationships
+DD-012,fct_booking_event,booking_bk,Khóa booking,Định danh một lịch hẹn tại source,STRING,false,BK,CONFIDENTIAL,yes,Operations,BLOCKED_BY_OWNER,unique_with_source
+DD-013,fct_booking_event,booking_event_type,Loại sự kiện booking,Loại transition được state machine cho phép,STRING,false,DEGENERATE,INTERNAL,yes,Operations,BLOCKED_BY_OWNER,accepted_transition
+DD-014,fct_booking_event,event_ts,Thời gian sự kiện,Thời điểm nghiệp vụ xảy ra tại source,TIMESTAMP_TZ,false,EVENT_TIME,INTERNAL,yes,Operations,PROPOSED,not_future_beyond_tolerance
+DD-015,fct_booking_event,ingested_at,Thời gian tiếp nhận,Thời điểm nền tảng nhận event,TIMESTAMP_TZ,false,LOAD_TIME,INTERNAL,yes,Data Engineering,PROPOSED,not_before_event_unless_clock_flag
+DD-016,fct_booking_event,appointment_at,Thời gian hẹn,Thời điểm dự kiến phục vụ,TIMESTAMP_TZ,true,ATTRIBUTE,CONFIDENTIAL,yes,Operations,PROPOSED,timezone_present
+DD-017,fct_booking_event,branch_sk,Chi nhánh booking,Chi nhánh theo role được khai báo,BIGINT,true,FK,INTERNAL,yes,Operations,BLOCKED_BY_OWNER,relationships
+DD-018,fct_booking_snapshot,current_status,Trạng thái booking hiện tại,Trạng thái hợp lệ cuối theo event ordering,STRING,false,ATTRIBUTE,INTERNAL,yes,Operations,BLOCKED_BY_OWNER,state_machine
+DD-019,fct_booking_snapshot,check_in_at,Thời gian check-in,Thời điểm khách được tiếp nhận,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,yes,Operations,PROPOSED,after_created_tolerance
+DD-020,fct_booking_snapshot,cancelled_at,Thời gian hủy,Thời điểm hủy hợp lệ,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,no,Operations,PROPOSED,required_if_cancelled
+DD-021,fct_service_session,service_session_bk,Khóa session,Định danh một lần thực hiện service,STRING,false,BK,CONFIDENTIAL,yes,Operations,BLOCKED_BY_OWNER,unique_with_source
+DD-022,fct_service_session,service_started_at,Bắt đầu dịch vụ,Thời điểm bắt đầu thực hiện,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,yes,Operations,PROPOSED,before_end
+DD-023,fct_service_session,service_ended_at,Kết thúc dịch vụ,Thời điểm hoàn tất thực hiện,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,yes,Operations,PROPOSED,after_start
+DD-024,fct_sales_order,order_bk,Khóa đơn hàng,Định danh order tại source,STRING,false,BK,CONFIDENTIAL,yes,Sales,BLOCKED_BY_OWNER,unique_with_source
+DD-025,fct_sales_order,order_status,Trạng thái đơn hàng,Trạng thái thương mại không đồng nghĩa paid,STRING,false,ATTRIBUTE,INTERNAL,yes,Sales,BLOCKED_BY_OWNER,accepted_values
+DD-026,fct_sales_order,order_amount,Giá trị đơn hàng,Tổng giá trị theo rule currency/discount/tax,DECIMAL,false,MEASURE,CONFIDENTIAL,yes,Sales,BLOCKED_BY_OWNER,nonnegative_and_reconcile_lines
+DD-027,fct_sales_order,currency_code,Đơn vị tiền tệ,Mã ISO tiền tệ của giao dịch,STRING,false,ATTRIBUTE,INTERNAL,yes,Finance,PROPOSED,iso_currency
+DD-028,fct_sales_order_line,order_line_bk,Khóa dòng đơn,Định danh dòng trong order,STRING,false,BK,CONFIDENTIAL,yes,Sales,BLOCKED_BY_OWNER,unique_order_line_version
+DD-029,fct_sales_order_line,quantity,Số lượng bán,Số lượng theo UOM đã chuẩn hóa,DECIMAL,false,MEASURE,INTERNAL,yes,Sales,PROPOSED,nonzero_policy
+DD-030,fct_sales_order_line,net_line_amount,Giá trị thuần dòng,Giá trị dòng sau discount trước/sau tax theo policy,DECIMAL,false,MEASURE,CONFIDENTIAL,yes,Finance,BLOCKED_BY_OWNER,reconcile_order
+DD-031,fct_payment,payment_bk,Khóa thanh toán,Định danh payment transaction tại source,STRING,false,BK,RESTRICTED,yes,Finance,BLOCKED_BY_OWNER,unique_with_source
+DD-032,fct_payment,payment_status,Trạng thái thanh toán,Trạng thái quyết định inclusion cash-in,STRING,false,ATTRIBUTE,CONFIDENTIAL,yes,Finance,BLOCKED_BY_OWNER,accepted_values
+DD-033,fct_payment,paid_amount,Số tiền thanh toán,Giá trị transaction theo nguyên tệ,DECIMAL,false,MEASURE,RESTRICTED,yes,Finance,BLOCKED_BY_OWNER,amount_policy
+DD-034,fct_payment,paid_at,Thời gian thu tiền,Event time của payment,TIMESTAMP_TZ,false,EVENT_TIME,CONFIDENTIAL,yes,Finance,BLOCKED_BY_OWNER,timezone_present
+DD-035,fct_refund,refund_bk,Khóa hoàn tiền,Định danh refund transaction,STRING,false,BK,RESTRICTED,yes,Finance,BLOCKED_BY_OWNER,unique_with_source
+DD-036,fct_refund,refund_amount,Số tiền hoàn,Giá trị refund theo policy,DECIMAL,false,MEASURE,RESTRICTED,yes,Finance,BLOCKED_BY_OWNER,positive_and_linked
+DD-037,fct_inventory_movement,movement_bk,Khóa biến động kho,Định danh movement bất biến,STRING,false,BK,INTERNAL,yes,Inventory,BLOCKED_BY_OWNER,unique_with_source
+DD-038,fct_inventory_movement,movement_type,Loại biến động,Receipt issue transfer adjustment...,STRING,false,ATTRIBUTE,INTERNAL,yes,Inventory,BLOCKED_BY_OWNER,accepted_values
+DD-039,fct_inventory_movement,quantity_delta,Lượng thay đổi tồn,Số lượng có dấu theo UOM chuẩn,DECIMAL,false,MEASURE,INTERNAL,yes,Inventory,PROPOSED,nonzero
+DD-040,fct_inventory_movement,movement_at,Thời gian biến động,Event time nghiệp vụ,TIMESTAMP_TZ,false,EVENT_TIME,INTERNAL,yes,Inventory,PROPOSED,timezone_present
+DD-041,fct_loyalty_transaction,loyalty_txn_bk,Khóa giao dịch điểm,Định danh transaction bất biến,STRING,false,BK,CONFIDENTIAL,yes,Loyalty,BLOCKED_BY_OWNER,unique_with_source
+DD-042,fct_loyalty_transaction,points_delta,Điểm thay đổi,Số điểm cộng/trừ theo type,DECIMAL,false,MEASURE,CONFIDENTIAL,yes,Loyalty,BLOCKED_BY_OWNER,sign_matches_type
+DD-043,fct_loyalty_transaction,transaction_type,Loại giao dịch điểm,Earn burn expire adjust,STRING,false,ATTRIBUTE,INTERNAL,yes,Loyalty,BLOCKED_BY_OWNER,accepted_values
+DD-044,fct_support_ticket,ticket_bk,Khóa ticket,Định danh yêu cầu hỗ trợ,STRING,false,BK,CONFIDENTIAL,yes,CSKH,BLOCKED_BY_OWNER,unique_with_source
+DD-045,fct_support_ticket,ticket_status,Trạng thái ticket,Trạng thái lifecycle theo owner,STRING,false,ATTRIBUTE,INTERNAL,yes,CSKH,BLOCKED_BY_OWNER,accepted_transition
+DD-046,fct_support_ticket,opened_at,Thời gian mở ticket,Mốc bắt đầu lifecycle,TIMESTAMP_TZ,false,MILESTONE,CONFIDENTIAL,yes,CSKH,PROPOSED,not_null
+DD-047,fct_support_ticket,first_response_at,Phản hồi đầu tiên,Mốc phản hồi hợp lệ đầu tiên,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,yes,CSKH,BLOCKED_BY_OWNER,after_opened
+DD-048,fct_support_ticket,resolved_at,Thời gian giải quyết,Mốc resolved hợp lệ,TIMESTAMP_TZ,true,MILESTONE,CONFIDENTIAL,yes,CSKH,BLOCKED_BY_OWNER,after_opened
+DD-049,dim_campaign,campaign_bk,Khóa campaign chuẩn hóa,Định danh governed xuyên platform,STRING,false,BK,INTERNAL,yes,Marketing,BLOCKED_BY_OWNER,mapping_unique
+DD-050,fct_ad_performance,spend_amount,Chi phí quảng cáo,Chi phí nguyên tệ theo grain platform object date,DECIMAL,false,MEASURE,CONFIDENTIAL,yes,Marketing,PROPOSED,nonnegative
+DD-051,fct_ad_performance,reporting_date,Ngày báo cáo ads,Ngày theo timezone reporting platform,DATE,false,EVENT_DATE,INTERNAL,yes,Marketing,BLOCKED_BY_OWNER,valid_date
+DD-052,all_facts,source_system,Hệ thống nguồn,Namespace nguồn của business key,STRING,false,LINEAGE,INTERNAL,yes,Data Governance,PROPOSED,accepted_registry
+DD-053,all_facts,source_record_id,Định danh bản ghi nguồn,Định danh phục vụ trace/replay đã bảo vệ PII,STRING,false,LINEAGE,CONFIDENTIAL,yes,Data Engineering,PROPOSED,not_null
+DD-054,all_facts,record_source_ts,Thời gian cập nhật nguồn,Mốc kỹ thuật tại source,TIMESTAMP_TZ,true,LINEAGE,INTERNAL,yes,Data Engineering,PROPOSED,plausibility
+DD-055,all_facts,is_deleted,Dấu xóa nguồn,Tombstone logic từ CDC,BOOLEAN,false,LINEAGE,INTERNAL,yes,Data Engineering,PROPOSED,not_null
+DD-056,all_certified_assets,data_contract_version,Phiên bản contract,Phiên bản schema/semantics áp dụng,STRING,false,GOVERNANCE,INTERNAL,yes,Data Governance,PROPOSED,semver_format

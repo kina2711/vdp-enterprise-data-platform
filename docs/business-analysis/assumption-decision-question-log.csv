@@ -1,0 +1,31 @@
+item_id,item_type,domain,statement,rationale_or_impact,owner,status,closure_evidence,target_gate
+ADQ-001,DECISION,Program,"VDP là greenfield độc lập synthetic-only",Bảo vệ dữ liệu thật và framing portfolio,Project Owner,CONFIRMED,Project guardrails,G1
+ADQ-002,DECISION,Architecture,"CDC raw→Bronze Iceberg→Silver→Gold→semantic→BI",Baseline đã duyệt nhưng theo phase có quyền tinh chỉnh,Architecture,CONFIRMED,Phase 2,G2
+ADQ-003,DECISION,BI,"Hỗ trợ Superset và lựa chọn Power BI trên cùng semantic truth",Tránh metric fork,BI Architect,CONFIRMED,Phase 3,G3
+ADQ-004,DECISION,Modeling,"Không giữ daily tables mặc định",Dùng event/incremental/accumulating/as-of phù hợp,Architecture,CONFIRMED,Phase 5,G5
+ADQ-005,ASSUMPTION,Booking,"Booking/Operations là vertical slice đầu tiên",Có bằng chứng cấu trúc tốt và giá trị vận hành,Project Owner,PROPOSED,Phase 8 approval,G8
+ADQ-006,QUESTION,Booking,"State machine chính xác và transition nào hợp lệ?",Chặn current status/no-show/cancel metrics,Operations,OPEN,Owner workshop,Before implementation
+ADQ-007,QUESTION,Booking,"Ngưỡng no-show và late cancellation là bao nhiêu?",Chặn SLA/KPI,Operations,OPEN,Policy signoff,Before implementation
+ADQ-008,QUESTION,Booking,"Walk-in được tạo và liên kết booking ra sao?",Chặn exception logic,Operations,OPEN,Process walkthrough,Before implementation
+ADQ-009,QUESTION,Organization,"Serving/selling/caring branch authority là field nào?",Chặn branch analysis,Operations/Finance,OPEN,Source-owner mapping,Before implementation
+ADQ-010,QUESTION,Workforce,"Nhiều nhân viên được phân bổ productivity/revenue thế nào?",Chặn employee KPI,Operations/Sales,OPEN,Allocation policy,Before implementation
+ADQ-011,QUESTION,Identity,"Khóa customer chuẩn và survivorship/merge rule?",Chặn customer 360,Data Governance,OPEN,Identity workshop,Before customer mart
+ADQ-012,ASSUMPTION,Identity,"Phone/email chỉ là evidence",Giảm false merge,Data Governance,PROPOSED,Owner approval,G8
+ADQ-013,QUESTION,Sales,"Void/cancel/adjust order và discount/tax semantics?",Chặn net order/revenue,Sales,OPEN,Order lifecycle signoff,Before sales mart
+ADQ-014,QUESTION,Finance,"Payment status/method nào tính cash-in?",Chặn finance metrics,Finance,OPEN,Ledger reconciliation,Before finance mart
+ADQ-015,QUESTION,Finance,"Refund khác void/reversal thế nào?",Chặn net cash/revenue,Finance,OPEN,Policy + samples metadata,Before finance mart
+ADQ-016,QUESTION,Finance,"Revenue recognition date/event là gì?",Chặn revenue/margin,Finance,OPEN,Accounting policy,Before finance mart
+ADQ-017,QUESTION,Finance,"COGS method và operating cost allocation?",Chặn gross/net margin,Finance,OPEN,Costing policy,Before margin analytics
+ADQ-018,QUESTION,Inventory,"Movement type/sign/UOM/consignment/negative stock policy?",Chặn balance/reorder,Inventory,OPEN,Stock ledger workshop,Before inventory mart
+ADQ-019,QUESTION,Loyalty,"Earn/burn/expire/tier/redemption policies?",Chặn loyalty efficacy,Loyalty,OPEN,Loyalty policy,Before loyalty mart
+ADQ-020,QUESTION,Marketing,"Attribution model/window và cross-platform campaign mapping?",Chặn ROI allocation,Marketing,OPEN,Attribution workshop,Before marketing mart
+ADQ-021,QUESTION,Marketing,"Pancake API objects/rate limits/history completeness?",Chặn lead funnel ingestion,Marketing/Data Engineering,OPEN,API contract/spike,Before source onboarding
+ADQ-022,QUESTION,Customer,"Retention/churn/CLV definitions by journey?",Chặn customer decision support,Customer/Finance,OPEN,Metric contract,Before customer analytics
+ADQ-023,QUESTION,CSKH,"SLA clock calendar pause reopen behavior?",Chặn service SLA,CSKH,OPEN,SLA policy,Before support mart
+ADQ-024,QUESTION,Security,"RLS hierarchy và PII retention/legal hold?",Chặn detail BI/privacy workflow,Security/Privacy,OPEN,Access/retention approval,Before certified publish
+ADQ-025,QUESTION,DataOps,"RPO/RTO và alert contacts/escalation?",Chặn DR/incident acceptance,Platform Owner,OPEN,SLO workshop,Before production readiness
+ADQ-026,ASSUMPTION,Source,"DDL/DAG/Tableau metadata đủ để tạo hypotheses nhưng không đủ certify logic",Ngăn sao chép technical debt,Architecture,CONFIRMED,Evidence policy,G8
+ADQ-027,DECISION,BA,"Evidence status gắn từng artifact/rule/source",Giữ ranh giới fact/inference,BA Lead,PROPOSED,G8 approval,G8
+ADQ-028,DECISION,BA,"MUST requirement owner-blocked không được code/publish semantic",Ngăn metric sai,Project Owner,PROPOSED,G8 approval,G8
+ADQ-029,QUESTION,Source,"OLTP base-table joins thay cho 38 view-oriented DAG outputs là gì?",Chặn source-to-staging hoàn chỉnh,Data Engineering/Owners,OPEN,Source contract + query design,Phase 9 milestones
+ADQ-030,QUESTION,Source,"83 dynamic target/staging objects có mục tiêu nào còn hợp lệ?",Chặn canonical scope,Architecture/Owners,OPEN,Entity rationalization,Phase 9 milestones
