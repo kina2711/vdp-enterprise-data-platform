@@ -2,7 +2,7 @@ asset_id,wp_id,path,asset_type,purpose,create_when,dependencies,owner,acceptance
 CODE-001,WP-011,pyproject.toml,config,"Python workspace dependency/tool contract",R0,ADR versions,DataOps,"Locked reproducible install; lint/test tools available"
 CODE-002,WP-011,Taskfile.yml,task_interface,"Public commands validate/test/up/down/reset/generate/replay",R0,Module contracts,DataOps,"Commands documented and CI uses same entrypoints"
 CODE-003,WP-011,.env.example,config,"Non-secret configuration names/defaults",R0,Config standard,DataOps,"No secret; all required keys documented"
-CODE-004,WP-011,config/schema/platform.schema.json,schema,"Typed platform configuration validation",R0,Environment strategy,DataOps,"Invalid/missing config fails fast"
+CODE-004,WP-011,config/schemas/platform-config.schema.json,schema,"Typed platform configuration validation",R0,Environment strategy,DataOps,"Invalid/missing config fails fast"
 CODE-005,WP-011,src/vdp_common/config.py,python,"Load and validate layered configuration",R0,CODE-004,Data Engineering,"Unit tests cover precedence/redaction"
 CODE-006,WP-012,infrastructure/compose/compose.yml,compose,"Core local integration services",R0,Component ADRs,DataOps,"Config valid; health/readiness gates"
 CODE-007,WP-012,infrastructure/compose/profiles/core.yml,compose,"PostgreSQL control plane SeaweedFS Lakekeeper Trino core",R0,CODE-006,DataOps,"Starts within resource budget"

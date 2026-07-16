@@ -1,0 +1,65 @@
+[project]
+name = "vdp-platform-core"
+version = "0.1.0"
+description = "Repository runtime primitives for the greenfield VDP Enterprise Data Platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "jsonschema>=4.25,<5",
+  "pydantic>=2.12,<3",
+  "pyyaml>=6.0,<7",
+]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.18,<2",
+  "pytest>=8.4,<9",
+  "pytest-cov>=7,<8",
+  "ruff>=0.14,<0.15",
+  "types-jsonschema>=4.25,<5",
+  "types-pyyaml>=6.0.12,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vdp_common"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+  ".claude",
+  ".data-os",
+  ".runtime",
+  "VDP_Base",
+  "scripts/assessment",
+  "scripts/governance",
+  "tests/unit/governance",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+exclude = ["^\\.claude/", "^\\.data-os/"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests/unit"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["vdp_common"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
